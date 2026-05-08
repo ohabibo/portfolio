@@ -13,48 +13,37 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "abomination-molluscs",
-    title: "Abomination: Molluscs",
-    year: "2025",
-    blurb:
-      "A survival horror prototype born from a personal phobia, expanded with a team in Unity.",
+    slug: "alien-abductors",
+    title: "Alien Abductors",
+    year: "2024",
+    blurb: "A classic arcade Space Invaders reborn in p5.js — my first-year HvA project.",
     description:
-      "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team — atmospheric horror, tense combat and immersive survival gameplay.",
-    tags: ["Unity", "C#", "Survival Horror", "Team Project"],
+      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty — developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
+    tags: ["p5.js", "JavaScript", "Arcade"],
     images: [
-      { src: "/images/ProjectAM1.png", alt: "Abomination: Molluscs 1" },
-      { src: "/images/ProjectAM2.png", alt: "Abomination: Molluscs 2" },
-      { src: "/images/ProjectAM3.png", alt: "Abomination: Molluscs 3" },
-      { src: "/images/ProjectAM4.png", alt: "Abomination: Molluscs 4" },
+      { src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" },
     ],
-    externalVideo:
-      "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
     links: [
-      {
-        label: "Watch Gameplay",
-        href: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
-        primary: true,
-      },
+      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
     ],
   },
   {
-    slug: "dizzyblocks",
-    title: "DizzyBlocks",
-    year: "2025",
-    blurb:
-      "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
+    slug: "project-firestrike",
+    title: "Project Firestrike",
+    year: "2024 – 2025",
+    blurb: "A modern reimagining of Contra in p5.js with platforming, AI and bosses.",
     description:
-      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame, deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play and leaderboards.",
-    tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
+      "Modern reimagining of the classic NES Contra built with p5.js. Crouch-aiming, power-up switching, drop-down platforms, soldier and turret AI, boss fights and persistent progression backed by MySQL.",
+    tags: ["p5.js", "JavaScript", "MySQL", "Platformer"],
     images: [
-      { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
-      { src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
-      { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
+      { src: "/images/PFirestrike1.png", alt: "Project Firestrike 1" },
+      { src: "/images/PFirestrike2.png", alt: "Project Firestrike 2" },
+      { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
     ],
-    video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
     links: [
-      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
+      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
     ],
   },
   {
@@ -78,21 +67,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "project-firestrike",
-    title: "Project Firestrike",
-    year: "2024 – 2025",
-    blurb: "A modern reimagining of Contra in p5.js with platforming, AI and bosses.",
+    slug: "dizzyblocks",
+    title: "DizzyBlocks",
+    year: "2025",
+    blurb:
+      "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
     description:
-      "Modern reimagining of the classic NES Contra built with p5.js. Crouch-aiming, power-up switching, drop-down platforms, soldier and turret AI, boss fights and persistent progression backed by MySQL.",
-    tags: ["p5.js", "JavaScript", "MySQL", "Platformer"],
+      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame, deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play and leaderboards.",
+    tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
     images: [
-      { src: "/images/PFirestrike1.png", alt: "Project Firestrike 1" },
-      { src: "/images/PFirestrike2.png", alt: "Project Firestrike 2" },
-      { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
+      { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
+      { src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
+      { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
     ],
+    video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
     links: [
-      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
     ],
   },
   {
@@ -115,19 +106,28 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "alien-abductors",
-    title: "Alien Abductors",
-    year: "2024",
-    blurb: "A classic arcade Space Invaders reborn in p5.js — my first-year HvA project.",
+    slug: "abomination-molluscs",
+    title: "Abomination: Molluscs",
+    year: "2025",
+    blurb:
+      "A survival horror prototype born from a personal phobia, expanded with a team in Unity.",
     description:
-      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty — developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
-    tags: ["p5.js", "JavaScript", "Arcade"],
+      "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team — atmospheric horror, tense combat and immersive survival gameplay.",
+    tags: ["Unity", "C#", "Survival Horror", "Team Project"],
     images: [
-      { src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" },
+      { src: "/images/ProjectAM1.png", alt: "Abomination: Molluscs 1" },
+      { src: "/images/ProjectAM2.png", alt: "Abomination: Molluscs 2" },
+      { src: "/images/ProjectAM3.png", alt: "Abomination: Molluscs 3" },
+      { src: "/images/ProjectAM4.png", alt: "Abomination: Molluscs 4" },
     ],
+    externalVideo:
+      "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
     links: [
-      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
+      {
+        label: "Watch Gameplay",
+        href: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
+        primary: true,
+      },
     ],
   },
 ];
