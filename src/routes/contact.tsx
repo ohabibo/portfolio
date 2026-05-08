@@ -36,8 +36,8 @@ const channels = [
   },
   {
     label: "Itch.io",
-    handle: "@divechain",
-    href: "https://divechain.itch.io/",
+    handle: "@ohabibo",
+    href: "https://ohabibo.itch.io/",
     note: "Playable builds of my games.",
   },
 ];
