@@ -1,0 +1,133 @@
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  blurb: string;
+  description: string;
+  tags: string[];
+  images: { src: string; alt: string }[];
+  video?: { src: string; poster?: string };
+  externalVideo?: string;
+  links: { label: string; href: string; primary?: boolean }[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "abomination-molluscs",
+    title: "Abomination: Molluscs",
+    year: "2025",
+    blurb:
+      "A survival horror prototype born from a personal phobia, expanded with a team in Unity.",
+    description:
+      "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team — atmospheric horror, tense combat and immersive survival gameplay.",
+    tags: ["Unity", "C#", "Survival Horror", "Team Project"],
+    images: [
+      { src: "/images/ProjectAM1.png", alt: "Abomination: Molluscs 1" },
+      { src: "/images/ProjectAM2.png", alt: "Abomination: Molluscs 2" },
+      { src: "/images/ProjectAM3.png", alt: "Abomination: Molluscs 3" },
+      { src: "/images/ProjectAM4.png", alt: "Abomination: Molluscs 4" },
+    ],
+    externalVideo:
+      "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
+    links: [
+      {
+        label: "Watch Gameplay",
+        href: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
+        primary: true,
+      },
+    ],
+  },
+  {
+    slug: "dizzyblocks",
+    title: "DizzyBlocks",
+    year: "2025",
+    blurb:
+      "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
+    description:
+      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame, deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play and leaderboards.",
+    tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
+    images: [
+      { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
+      { src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
+      { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
+    ],
+    video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
+    links: [
+      { label: "Play on Itch.io", href: "https://divechain.itch.io/dizzyblocks", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
+    ],
+  },
+  {
+    slug: "blastphemy",
+    title: "Blastphemy",
+    year: "2025",
+    blurb:
+      "Bullet hell where evasion charges your explosive comeback. Built in MonoGame.",
+    description:
+      "A fast bullet hell / heaven game built with MonoGame. The signature Blastphemy bar charges with consecutive successful hits and triggers explosive attacks, turning evasion into offense across challenging boss battles.",
+    tags: ["MonoGame", "C#", "Bullet Hell"],
+    images: [
+      { src: "/images/Blastphemy1.png", alt: "Blastphemy 1" },
+      { src: "/images/Blastphemy2.png", alt: "Blastphemy 2" },
+      { src: "/images/Blastphemy3.png", alt: "Blastphemy 3" },
+      { src: "/images/Blastphemy4.png", alt: "Blastphemy 4" },
+    ],
+    links: [
+      { label: "Play on Itch.io", href: "https://divechain.itch.io/project-blastphemy", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
+    ],
+  },
+  {
+    slug: "project-firestrike",
+    title: "Project Firestrike",
+    year: "2024 – 2025",
+    blurb: "A modern reimagining of Contra in p5.js with platforming, AI and bosses.",
+    description:
+      "Modern reimagining of the classic NES Contra built with p5.js. Crouch-aiming, power-up switching, drop-down platforms, soldier and turret AI, boss fights and persistent progression backed by MySQL.",
+    tags: ["p5.js", "JavaScript", "MySQL", "Platformer"],
+    images: [
+      { src: "/images/PFirestrike1.png", alt: "Project Firestrike 1" },
+      { src: "/images/PFirestrike2.png", alt: "Project Firestrike 2" },
+      { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
+    ],
+    links: [
+      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
+      { label: "GitHub", href: "https://github.com/divechain/project-firestrike" },
+    ],
+  },
+  {
+    slug: "sneaky-birds",
+    title: "Sneaky Birds",
+    year: "2024 – 2025",
+    blurb: "A 3D twist on Flappy Bird with dynamic cameras and ambush mechanics.",
+    description:
+      "A Unity 3D reinterpretation of Flappy Bird featuring dynamic camera switching, adaptive pipe generation, enemy ambush mechanics and player shooting. Includes high score tracking for competitive play.",
+    tags: ["Unity", "C#", "3D"],
+    images: [
+      { src: "/images/SneakyBirds1.png", alt: "Sneaky Birds 1" },
+      { src: "/images/SneakyBirds2.png", alt: "Sneaky Birds 2" },
+      { src: "/images/SneakyBirds3.png", alt: "Sneaky Birds 3" },
+      { src: "/images/SneakyBirds4.png", alt: "Sneaky Birds 4" },
+    ],
+    links: [
+      { label: "Play on Itch.io", href: "https://divechain.itch.io/sneaky-birds", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/sneaky-birds" },
+    ],
+  },
+  {
+    slug: "alien-abductors",
+    title: "Alien Abductors",
+    year: "2024",
+    blurb: "A classic arcade Space Invaders reborn in p5.js — my first-year HvA project.",
+    description:
+      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty — developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
+    tags: ["p5.js", "JavaScript", "Arcade"],
+    images: [
+      { src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" },
+    ],
+    links: [
+      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
+      { label: "GitHub", href: "https://github.com/divechain/alien-abductors" },
+    ],
+  },
+];
