@@ -108,7 +108,7 @@ function Home() {
             >
               <a href="https://github.com/ohabibo" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub ↗</a>
               <a href="https://linkedin.com/in/omar-habib-a0abbb194" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn ↗</a>
-              <a href="https://divechain.itch.io/" target="_blank" rel="noreferrer" className="hover:text-foreground">Itch.io ↗</a>
+              <a href="https://ohabibo.itch.io/" target="_blank" rel="noreferrer" className="hover:text-foreground">Itch.io ↗</a>
             </motion.div>
           </div>
 
@@ -177,7 +177,7 @@ function Home() {
       <section className="border-t border-border/60 bg-surface/30">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 md:grid-cols-[1fr_1.4fr] md:items-center">
           <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/60">
-            <img src="/images/Omar2.jpg" alt="Omar at work" className="h-full w-full object-cover" />
+            <img src="/images/Omar3.jpg" alt="Omar at work" className="h-full w-full object-cover" />
           </div>
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">

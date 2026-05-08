@@ -53,7 +53,7 @@ export const projects: Project[] = [
     ],
     video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
     links: [
-      { label: "Play on Itch.io", href: "https://divechain.itch.io/dizzyblocks", primary: true },
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
       { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
     ],
   },
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       { src: "/images/Blastphemy4.png", alt: "Blastphemy 4" },
     ],
     links: [
-      { label: "Play on Itch.io", href: "https://divechain.itch.io/project-blastphemy", primary: true },
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/project-blastphemy", primary: true },
       { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
     ],
   },
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
-      { label: "GitHub", href: "https://github.com/divechain/project-firestrike" },
+      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       { src: "/images/SneakyBirds4.png", alt: "Sneaky Birds 4" },
     ],
     links: [
-      { label: "Play on Itch.io", href: "https://divechain.itch.io/sneaky-birds", primary: true },
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/sneaky-birds", primary: true },
       { label: "GitHub", href: "https://github.com/ohabibo/sneaky-birds" },
     ],
   },
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
-      { label: "GitHub", href: "https://github.com/divechain/alien-abductors" },
+      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
     ],
   },
 ];

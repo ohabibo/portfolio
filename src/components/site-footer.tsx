@@ -28,7 +28,7 @@ export function SiteFooter() {
             LinkedIn
           </a>
           <a
-            href="https://divechain.itch.io/"
+            href="https://ohabibo.itch.io/"
             target="_blank"
             rel="noreferrer"
             className="hover:text-foreground"
