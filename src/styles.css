@@ -38,7 +38,7 @@
 :root {
   --radius: 0.75rem;
 
-  /* Frutiger Aero × cinematic dark — deep ink ocean with aurora glass */
+  /* Frutiger Aero × cinematic dark , deep ink ocean with aurora glass */
   --background: oklch(0.15 0.03 255);
   --foreground: oklch(0.97 0.01 220);
   --surface: oklch(0.20 0.04 250);
@@ -195,7 +195,7 @@
     box-shadow: var(--shadow-elev), 0 0 60px -10px oklch(0.72 0.18 230 / 35%);
   }
 
-  /* Aero glass bubble — translucent orb with chromatic edge */
+  /* Aero glass bubble , translucent orb with chromatic edge */
   .bubble {
     position: absolute;
     border-radius: 9999px;
