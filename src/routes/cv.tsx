@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/cv")({
   head: () => ({
     meta: [
-      { title: "CV — Omar Habib" },
+      { title: "CV , Omar Habib" },
       {
         name: "description",
         content:
-          "Curriculum Vitae of Omar Habib — game development student at HvA. Education, experience and technical skills.",
+          "Curriculum Vitae of Omar Habib , game development student at HvA. Education, experience and technical skills.",
       },
-      { property: "og:title", content: "CV — Omar Habib" },
+      { property: "og:title", content: "CV , Omar Habib" },
     ],
   }),
   component: CVPage,
@@ -17,9 +17,9 @@ export const Route = createFileRoute("/cv")({
 
 const education = [
   {
-    role: "HBO-ICT — Game Development",
+    role: "HBO-ICT , Game Development",
     org: "Amsterdam University of Applied Sciences (HvA)",
-    period: "2024 — Present",
+    period: "2024 , Present",
     body: "Currently in second year, semester 3. Focus on game development, programming and interactive design.",
   },
 ];
@@ -28,13 +28,13 @@ const experience = [
   {
     role: "Freelance Worker",
     org: "YoungOnes",
-    period: "2022 — Present",
+    period: "2022 , Present",
     body: "Project work and creative assignments. Self-managed workflow and client communication while developing time management and professional skills.",
   },
   {
     role: "Retail Worker",
     org: "Albert Heijn",
-    period: "2019 — 2021",
+    period: "2019 , 2021",
     body: "Stocking, customer service, transactions and cash register operations. Developed strong work ethic and time management in a team environment.",
   },
 ];

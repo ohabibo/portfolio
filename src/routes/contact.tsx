@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Omar Habib" },
+      { title: "Contact , Omar Habib" },
       {
         name: "description",
         content:
           "Get in touch with Omar Habib for collaborations, internships and game development projects.",
       },
-      { property: "og:title", content: "Contact — Omar Habib" },
+      { property: "og:title", content: "Contact , Omar Habib" },
     ],
   }),
   component: ContactPage,
@@ -85,7 +85,7 @@ function ContactPage() {
         </div>
 
         <div className="mt-16 rounded-2xl border border-border/60 bg-surface/40 p-6 text-sm text-muted-foreground">
-          Based in <span className="text-foreground">Amsterdam, NL</span> — open to remote and
+          Based in <span className="text-foreground">Amsterdam, NL</span> , open to remote and
           on-site collaboration in the Randstad area.
         </div>
       </div>

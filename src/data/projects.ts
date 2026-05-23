@@ -16,9 +16,9 @@ export const projects: Project[] = [
     slug: "alien-abductors",
     title: "Alien Abductors",
     year: "2024",
-    blurb: "A classic arcade Space Invaders reborn in p5.js — my first-year HvA project.",
+    blurb: "A classic arcade Space Invaders reborn in p5.js , my first-year HvA project.",
     description:
-      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty — developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
+      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty , developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
     tags: ["p5.js", "JavaScript", "Arcade"],
     images: [
       { src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" },
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     blurb:
       "A survival horror prototype born from a personal phobia, expanded with a team in Unity.",
     description:
-      "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team — atmospheric horror, tense combat and immersive survival gameplay.",
+      "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team , atmospheric horror, tense combat and immersive survival gameplay.",
     tags: ["Unity", "C#", "Survival Horror", "Team Project"],
     images: [
       { src: "/images/ProjectAM1.png", alt: "Abomination: Molluscs 1" },
@@ -135,12 +135,12 @@ export const projects: Project[] = [
     title: "Flush the AI",
     year: "2025 – 2026",
     blurb:
-      "A team project from the Dark Tech studio at HvA — satirical sci-fi where rogue AIs get flushed.",
+      "A team project from the Dark Tech studio at HvA , satirical sci-fi where rogue AIs get flushed.",
     description:
       "Currently in development as part of the Dark Tech studio semester project at the Amsterdam University of Applied Sciences. A team production exploring AI ethics through irreverent, water-soaked gameplay. Repository is hosted on the HvA GitLab for now and will be mirrored to my GitHub later.",
     tags: ["Team Project", "HvA Studio", "In Development"],
     images: [
-      { src: "/images/FlushTheAI1.jpg", alt: "Flush the AI — concept" },
+      { src: "/images/FlushTheAI1.jpg", alt: "Flush the AI , concept" },
     ],
     links: [
       {

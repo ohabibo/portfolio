@@ -5,13 +5,13 @@ import { ProjectCard } from "@/components/project-card";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — Omar Habib" },
+      { title: "Projects , Omar Habib" },
       {
         name: "description",
         content:
           "A complete archive of Omar Habib's game development projects across Unity, MonoGame and p5.js.",
       },
-      { property: "og:title", content: "Projects — Omar Habib" },
+      { property: "og:title", content: "Projects , Omar Habib" },
       {
         property: "og:description",
         content: "Survival horror, bullet hell, multiplayer puzzle and more.",
@@ -32,7 +32,7 @@ function ProjectsPage() {
           Every world I&apos;ve shipped, prototyped or broken.
         </h1>
         <p className="mt-5 text-muted-foreground">
-          Coursework, jam entries and personal experiments — built with Unity, MonoGame and p5.js
+          Coursework, jam entries and personal experiments , built with Unity, MonoGame and p5.js
           while studying HBO-ICT Game Development at the Amsterdam University of Applied Sciences.
         </p>
       </header>

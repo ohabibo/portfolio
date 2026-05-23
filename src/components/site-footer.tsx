@@ -40,7 +40,7 @@ export function SiteFooter() {
           </Link>
         </div>
         <p className="font-mono text-[11px] text-muted-foreground">
-          © {new Date().getFullYear()} — Crafted in code
+          © {new Date().getFullYear()} , Crafted in code
         </p>
       </div>
     </footer>

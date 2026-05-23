@@ -6,13 +6,13 @@ import { ProjectCard } from "@/components/project-card";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Omar Habib — Game Developer" },
+      { title: "Omar Habib , Game Developer" },
       {
         name: "description",
         content:
           "Game development student crafting immersive experiences in Unity, MonoGame and p5.js.",
       },
-      { property: "og:title", content: "Omar Habib — Game Developer" },
+      { property: "og:title", content: "Omar Habib , Game Developer" },
       { property: "og:image", content: "/images/Omar1.jpg" },
     ],
   }),
@@ -89,7 +89,7 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              I&apos;m <span className="text-foreground">Omar Habib</span> — a 23 year-old game
+              I&apos;m <span className="text-foreground">Omar Habib</span> , a 23 year-old game
               developer studying HBO-ICT Game Development at the Amsterdam University of Applied
               Sciences. I design tense, expressive games in Unity, MonoGame and p5.js.
             </motion.p>
@@ -152,7 +152,7 @@ function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/80">
                 <span>· REC</span>
-                <span>HVA / 2024 — NOW</span>
+                <span>HVA / 2024 , NOW</span>
               </div>
             </div>
           </motion.div>
@@ -212,7 +212,7 @@ function Home() {
             <p className="mt-6 text-pretty text-muted-foreground">
               Currently in my second year at the Amsterdam University of Applied Sciences (HvA),
               I focus on game development, programming and interactive design. I enjoy building
-              tense systems — survival horror, bullet hell, multiplayer puzzle — where mechanics
+              tense systems , survival horror, bullet hell, multiplayer puzzle , where mechanics
               tell as much story as the art does.
             </p>
             <div className="mt-8 flex gap-3">
