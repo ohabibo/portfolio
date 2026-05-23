@@ -31,12 +31,35 @@ function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid" aria-hidden />
+        <div className="absolute inset-0 bg-aero-wave" aria-hidden />
+        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
           style={{ background: "var(--gradient-rim)" }}
           aria-hidden
         />
+
+        {/* aurora swirl */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-40 -right-40 h-[640px] w-[640px] rounded-full bg-aurora opacity-30 blur-3xl animate-aurora"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 -left-32 h-[520px] w-[520px] rounded-full bg-aurora opacity-25 blur-3xl animate-aurora"
+          style={{ animationDelay: "-7s" }}
+        />
+
+        {/* drifting bubbles */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="bubble animate-float-slow" style={{ width: 120, height: 120, top: "12%", left: "6%" }} />
+          <span className="bubble animate-float-slow" style={{ width: 60, height: 60, top: "65%", left: "12%", animationDelay: "-4s" }} />
+          <span className="bubble animate-float-slow" style={{ width: 90, height: 90, top: "30%", right: "8%", animationDelay: "-9s" }} />
+          <span className="bubble animate-float-slow" style={{ width: 40, height: 40, top: "78%", right: "22%", animationDelay: "-2s" }} />
+          <span className="bubble animate-drift" style={{ width: 28, height: 28, left: "40%", animationDelay: "-5s" }} />
+          <span className="bubble animate-drift" style={{ width: 18, height: 18, left: "72%", animationDelay: "-11s" }} />
+        </div>
+
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-16 md:grid-cols-[1.2fr_1fr] md:items-center md:pt-24">
           <div>
