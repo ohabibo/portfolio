@@ -130,4 +130,24 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "flush-the-ai",
+    title: "Flush the AI",
+    year: "2025 – 2026",
+    blurb:
+      "A team project from the Dark Tech studio at HvA — satirical sci-fi where rogue AIs get flushed.",
+    description:
+      "Currently in development as part of the Dark Tech studio semester project at the Amsterdam University of Applied Sciences. A team production exploring AI ethics through irreverent, water-soaked gameplay. Repository is hosted on the HvA GitLab for now and will be mirrored to my GitHub later.",
+    tags: ["Team Project", "HvA Studio", "In Development"],
+    images: [
+      { src: "/images/FlushTheAI1.jpg", alt: "Flush the AI — concept" },
+    ],
+    links: [
+      {
+        label: "GitLab (HvA)",
+        href: "https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2025-2026-semester-2/siixooboocaa35",
+        primary: true,
+      },
+    ],
+  },
 ];
