@@ -79,8 +79,8 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl md:text-7xl"
             >
-              I build worlds <br />
-              that <span className="text-gradient-ember">play back.</span>
+              Hi, I&apos;m Omar. <br />
+              I <span className="text-gradient-ember">make games.</span>
             </motion.h1>
 
             <motion.p
@@ -89,9 +89,8 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              I&apos;m <span className="text-foreground">Omar Habib</span> , a 23 year-old game
-              developer studying HBO-ICT Game Development at the Amsterdam University of Applied
-              Sciences. I design tense, expressive games in Unity, MonoGame and p5.js.
+              Game development student at HvA in Amsterdam. I work in Unity, MonoGame and p5.js,
+              and on the side I do front-end with HTML, CSS and JavaScript.
             </motion.p>
 
             <motion.div
@@ -207,13 +206,11 @@ function Home() {
               ◆ About
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-              A student, a developer, a player first.
+              A student who&apos;d rather be playing.
             </h2>
             <p className="mt-6 text-pretty text-muted-foreground">
-              Currently in my second year at the Amsterdam University of Applied Sciences (HvA),
-              I focus on game development, programming and interactive design. I enjoy building
-              tense systems , survival horror, bullet hell, multiplayer puzzle , where mechanics
-              tell as much story as the art does.
+              Second-year at HvA in Amsterdam. I like building tense little systems , horror,
+              bullet hell, puzzle co-op , where the mechanics do most of the talking.
             </p>
             <div className="mt-8 flex gap-3">
               <Link

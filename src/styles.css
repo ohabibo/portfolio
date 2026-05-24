@@ -38,61 +38,53 @@
 :root {
   --radius: 0.75rem;
 
-  /* TECHNOUCHI Chaindive , prismatic chromatic streaks on near-black */
-  --background: oklch(0.08 0.01 270);
-  --foreground: oklch(0.97 0.01 300);
-  --surface: oklch(0.12 0.02 280);
-  --surface-2: oklch(0.16 0.03 285);
-  --card: oklch(0.12 0.02 280);
-  --card-foreground: oklch(0.97 0.01 300);
-  --popover: oklch(0.12 0.02 280);
-  --popover-foreground: oklch(0.97 0.01 300);
+  /* Windows 7 Aero , deep blue glass with soft cyan glow */
+  --background: oklch(0.14 0.04 250);
+  --foreground: oklch(0.96 0.01 240);
+  --surface: oklch(0.18 0.05 250);
+  --surface-2: oklch(0.22 0.06 250);
+  --card: oklch(0.18 0.05 250);
+  --card-foreground: oklch(0.96 0.01 240);
+  --popover: oklch(0.18 0.05 250);
+  --popover-foreground: oklch(0.96 0.01 240);
 
-  --primary: oklch(0.68 0.26 15);            /* hot magenta-red */
-  --primary-foreground: oklch(0.98 0.01 300);
-  --secondary: oklch(0.22 0.04 285);
-  --secondary-foreground: oklch(0.97 0.01 300);
-  --muted: oklch(0.18 0.03 285);
-  --muted-foreground: oklch(0.72 0.03 290);
-  --accent: oklch(0.78 0.18 220);            /* cyan streak */
-  --accent-foreground: oklch(0.10 0.02 280);
-  --destructive: oklch(0.65 0.24 25);
+  --primary: oklch(0.72 0.14 230);
+  --primary-foreground: oklch(0.10 0.03 250);
+  --secondary: oklch(0.26 0.06 250);
+  --secondary-foreground: oklch(0.96 0.01 240);
+  --muted: oklch(0.22 0.05 250);
+  --muted-foreground: oklch(0.72 0.04 240);
+  --accent: oklch(0.78 0.12 215);
+  --accent-foreground: oklch(0.10 0.03 250);
+  --destructive: oklch(0.62 0.20 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.55 0.15 320 / 30%);
-  --input: oklch(0.22 0.04 285);
-  --ring: oklch(0.68 0.26 15);
+  --border: oklch(0.65 0.10 235 / 22%);
+  --input: oklch(0.26 0.06 250);
+  --ring: oklch(0.72 0.14 230);
 
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Prismatic chroma gradients */
-  --gradient-ember: linear-gradient(100deg,
-    oklch(0.72 0.22 260) 0%,
-    oklch(0.78 0.18 220) 20%,
-    oklch(0.82 0.20 140) 40%,
-    oklch(0.85 0.20 80) 60%,
-    oklch(0.70 0.26 30) 80%,
-    oklch(0.62 0.28 350) 100%);
-  --gradient-aurora: conic-gradient(from 200deg at 60% 40%,
-    oklch(0.72 0.22 260) 0deg,
-    oklch(0.78 0.18 220) 50deg,
-    oklch(0.82 0.20 140) 120deg,
-    oklch(0.85 0.20 80) 180deg,
-    oklch(0.70 0.26 30) 240deg,
-    oklch(0.62 0.28 350) 310deg,
-    oklch(0.72 0.22 260) 360deg);
-  --gradient-rim: radial-gradient(80% 60% at 50% 0%, oklch(0.62 0.28 350 / 50%), transparent 70%);
+  /* Calm single-hue gradients , no rainbow */
+  --gradient-ember: linear-gradient(135deg,
+    oklch(0.62 0.14 235) 0%,
+    oklch(0.76 0.13 220) 100%);
+  --gradient-aurora: radial-gradient(circle at 50% 50%,
+    oklch(0.72 0.14 230 / 60%) 0%,
+    oklch(0.40 0.10 250 / 30%) 50%,
+    transparent 80%);
+  --gradient-rim: radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.14 230 / 28%), transparent 70%);
   --gradient-glass: linear-gradient(180deg,
-    oklch(1 0 0 / 14%) 0%,
+    oklch(1 0 0 / 12%) 0%,
     oklch(1 0 0 / 3%) 45%,
     oklch(1 0 0 / 0%) 50%,
-    oklch(1 0 0 / 6%) 100%);
+    oklch(1 0 0 / 5%) 100%);
   --gradient-grid: linear-gradient(to right, oklch(1 0 0 / 3%) 1px, transparent 1px),
                    linear-gradient(to bottom, oklch(1 0 0 / 3%) 1px, transparent 1px);
-  --shadow-glow: 0 0 0 1px oklch(0.68 0.26 15 / 45%), 0 20px 60px -20px oklch(0.62 0.28 350 / 55%), 0 0 80px -10px oklch(0.78 0.18 220 / 30%);
+  --shadow-glow: 0 0 0 1px oklch(0.72 0.14 230 / 35%), 0 20px 60px -20px oklch(0.40 0.14 240 / 60%), 0 0 80px -10px oklch(0.72 0.14 230 / 30%);
   --shadow-elev: 0 30px 80px -30px oklch(0 0 0 / 80%);
-  --shadow-gloss: inset 0 1px 0 oklch(1 0 0 / 30%), inset 0 -20px 30px -20px oklch(0 0 0 / 50%);
+  --shadow-gloss: inset 0 1px 0 oklch(1 0 0 / 25%), inset 0 -20px 30px -20px oklch(0 0 0 / 50%);
   --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -134,10 +126,9 @@
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(50% 30% at 80% 10%, oklch(0.62 0.28 350 / 28%), transparent 70%),
-      radial-gradient(45% 35% at 15% 25%, oklch(0.78 0.18 220 / 25%), transparent 70%),
-      radial-gradient(55% 35% at 30% 95%, oklch(0.70 0.26 30 / 22%), transparent 70%),
-      radial-gradient(40% 30% at 95% 75%, oklch(0.82 0.20 140 / 18%), transparent 70%);
+      radial-gradient(60% 40% at 70% 15%, oklch(0.40 0.14 240 / 35%), transparent 70%),
+      radial-gradient(55% 45% at 20% 30%, oklch(0.55 0.14 225 / 25%), transparent 70%),
+      radial-gradient(60% 45% at 40% 95%, oklch(0.30 0.10 250 / 40%), transparent 70%);
     background-attachment: fixed;
   }
 
@@ -147,7 +138,7 @@
   }
 
   ::selection {
-    background: oklch(0.72 0.18 230 / 45%);
+    background: oklch(0.72 0.14 230 / 45%);
     color: var(--color-foreground);
   }
 }
@@ -180,9 +171,9 @@
   }
 
   .glass {
-    background: linear-gradient(180deg, oklch(1 0 0 / 10%), oklch(0.20 0.04 250 / 55%));
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    background: linear-gradient(180deg, oklch(1 0 0 / 8%), oklch(0.20 0.05 250 / 55%));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
     border: 1px solid oklch(1 0 0 / 10%);
     box-shadow: var(--shadow-gloss);
   }
@@ -196,31 +187,30 @@
   }
   .hover-lift:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-elev), 0 0 60px -10px oklch(0.72 0.18 230 / 35%);
+    box-shadow: var(--shadow-elev), 0 0 60px -10px oklch(0.72 0.14 230 / 40%);
   }
 
-  /* Aero glass bubble , translucent orb with chromatic edge */
+  /* Windows 7 screensaver bubble , clear glass orb with cyan rim */
   .bubble {
     position: absolute;
     border-radius: 9999px;
     background:
-      radial-gradient(circle at 30% 25%, oklch(1 0 0 / 70%) 0%, oklch(1 0 0 / 20%) 18%, transparent 35%),
-      radial-gradient(circle at 70% 80%, oklch(0.82 0.20 160 / 40%), transparent 55%),
-      radial-gradient(circle at 50% 50%, oklch(0.72 0.18 230 / 35%), oklch(0.65 0.22 290 / 30%));
+      radial-gradient(circle at 30% 25%, oklch(1 0 0 / 55%) 0%, oklch(1 0 0 / 12%) 22%, transparent 40%),
+      radial-gradient(circle at 50% 50%, oklch(0.72 0.14 230 / 18%), oklch(0.40 0.10 245 / 22%));
     box-shadow:
-      inset 0 0 30px oklch(1 0 0 / 15%),
-      inset 0 -10px 30px oklch(0.65 0.22 290 / 25%),
-      0 20px 60px -20px oklch(0.72 0.18 230 / 50%);
-    filter: blur(0.5px);
+      inset 0 0 25px oklch(1 0 0 / 12%),
+      inset 0 -10px 25px oklch(0.30 0.10 245 / 30%),
+      0 20px 60px -20px oklch(0.40 0.14 240 / 50%),
+      0 0 0 1px oklch(0.72 0.14 230 / 18%);
+    filter: blur(0.3px);
   }
 
-  /* Wavy radial aero backdrop */
+  /* Aero backdrop , calm blue wash */
   .bg-aero-wave {
     background:
-      radial-gradient(ellipse 70% 50% at 50% 100%, oklch(0.82 0.20 160 / 25%), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 80% 20%, oklch(0.72 0.18 230 / 30%), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 20% 30%, oklch(0.65 0.22 290 / 25%), transparent 60%),
-      conic-gradient(from 120deg at 50% 50%, transparent 0deg, oklch(0.78 0.18 200 / 8%) 90deg, transparent 180deg, oklch(0.78 0.18 330 / 8%) 270deg, transparent 360deg);
+      radial-gradient(ellipse 70% 50% at 50% 100%, oklch(0.55 0.14 225 / 22%), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, oklch(0.72 0.14 230 / 22%), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 30%, oklch(0.40 0.12 250 / 30%), transparent 60%);
   }
 }
 
