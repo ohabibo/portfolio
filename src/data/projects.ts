@@ -108,7 +108,7 @@ export const projects: Project[] = [
   {
     slug: "abomination-molluscs",
     title: "Abomination: Molluscs",
-    year: "2025",
+    year: "2025 – 2026",
     blurb:
       "A survival horror prototype born from a personal phobia, expanded with a team in Unity.",
     description:
@@ -133,7 +133,7 @@ export const projects: Project[] = [
   {
     slug: "flush-the-ai",
     title: "Flush the AI",
-    year: "2025 – 2026",
+    year: "2026",
     blurb:
       "A team project from the Dark Tech studio at HvA , satirical sci-fi where rogue AIs get flushed.",
     description:
