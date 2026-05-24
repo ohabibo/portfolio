@@ -30,37 +30,7 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-aero-wave" aria-hidden />
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-          style={{ background: "var(--gradient-rim)" }}
-          aria-hidden
-        />
-
-        {/* aurora swirl */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -right-40 h-[640px] w-[640px] rounded-full bg-aurora opacity-30 blur-3xl animate-aurora"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-40 -left-32 h-[520px] w-[520px] rounded-full bg-aurora opacity-25 blur-3xl animate-aurora"
-          style={{ animationDelay: "-7s" }}
-        />
-
-        {/* drifting bubbles */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="bubble animate-float-slow" style={{ width: 120, height: 120, top: "12%", left: "6%" }} />
-          <span className="bubble animate-float-slow" style={{ width: 60, height: 60, top: "65%", left: "12%", animationDelay: "-4s" }} />
-          <span className="bubble animate-float-slow" style={{ width: 90, height: 90, top: "30%", right: "8%", animationDelay: "-9s" }} />
-          <span className="bubble animate-float-slow" style={{ width: 40, height: 40, top: "78%", right: "22%", animationDelay: "-2s" }} />
-          <span className="bubble animate-drift" style={{ width: 28, height: 28, left: "40%", animationDelay: "-5s" }} />
-          <span className="bubble animate-drift" style={{ width: 18, height: 18, left: "72%", animationDelay: "-11s" }} />
-        </div>
-
-
+      <section className="relative bg-ribbons">
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-16 md:grid-cols-[1.2fr_1fr] md:items-center md:pt-24">
           <div>
             <motion.div
@@ -69,8 +39,8 @@ function Home() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/60 px-3 py-1 font-mono text-[11px] tracking-wider text-muted-foreground"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-glow" />
-              AVAILABLE FOR INTERNSHIPS · AMSTERDAM
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              Open to internships , Amsterdam
             </motion.div>
 
             <motion.h1
@@ -79,8 +49,8 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl md:text-7xl"
             >
-              I build worlds <br />
-              that <span className="text-gradient-ember">play back.</span>
+              Omar Habib.<br />
+              <span className="text-muted-foreground">I make games.</span>
             </motion.h1>
 
             <motion.p
@@ -89,9 +59,7 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              I&apos;m <span className="text-foreground">Omar Habib</span> , a 23 year-old game
-              developer studying HBO-ICT Game Development at the Amsterdam University of Applied
-              Sciences. I design tense, expressive games in Unity, MonoGame and p5.js.
+              Game dev student at HvA Amsterdam. I mostly work in Unity and MonoGame.
             </motion.p>
 
             <motion.div
@@ -104,14 +72,14 @@ function Home() {
                 to="/projects"
                 className="group inline-flex items-center gap-2 rounded-full bg-ember px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5"
               >
-                View selected work
+                See my work
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
               >
-                Get in touch
+                Say hi
               </Link>
               <a
                 href="/images/Omar-CV-2025.pdf"
@@ -119,7 +87,7 @@ function Home() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-muted-foreground hover:text-foreground"
               >
-                ↓ Download CV
+                ↓ CV
               </a>
             </motion.div>
 
@@ -142,22 +110,18 @@ function Home() {
             transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto aspect-[4/5] w-full max-w-sm"
           >
-            <div className="absolute -inset-3 rounded-3xl bg-ember opacity-30 blur-2xl" aria-hidden />
-            <div className="relative h-full w-full overflow-hidden rounded-3xl border border-border/60 shadow-elev animate-float">
+            <div className="relative h-full w-full overflow-hidden rounded-3xl border border-border/60 shadow-elev">
               <img
                 src="/images/Omar1.jpg"
                 alt="Portrait of Omar Habib"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/80">
-                <span>· REC</span>
-                <span>HVA / 2024 , NOW</span>
-              </div>
             </div>
           </motion.div>
         </div>
       </section>
+
 
       {/* MARQUEE / SKILLS */}
       <section className="border-y border-border/60 bg-surface/40 py-6 overflow-hidden">
