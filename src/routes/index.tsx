@@ -121,7 +121,7 @@ function Home() {
               className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl md:text-7xl"
             >
               Hi, I&apos;m Omar. <br />
-              I <span className="text-gradient-ember">make games.</span>
+              I&apos;m a <span className="text-gradient-ember">programmer.</span>
             </motion.h1>
 
             <motion.p
