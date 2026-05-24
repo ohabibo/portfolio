@@ -38,57 +38,61 @@
 :root {
   --radius: 0.75rem;
 
-  /* Frutiger Aero × cinematic dark , deep ink ocean with aurora glass */
-  --background: oklch(0.15 0.03 255);
-  --foreground: oklch(0.97 0.01 220);
-  --surface: oklch(0.20 0.04 250);
-  --surface-2: oklch(0.25 0.05 245);
-  --card: oklch(0.20 0.04 250);
-  --card-foreground: oklch(0.97 0.01 220);
-  --popover: oklch(0.20 0.04 250);
-  --popover-foreground: oklch(0.97 0.01 220);
+  /* TECHNOUCHI Chaindive , prismatic chromatic streaks on near-black */
+  --background: oklch(0.08 0.01 270);
+  --foreground: oklch(0.97 0.01 300);
+  --surface: oklch(0.12 0.02 280);
+  --surface-2: oklch(0.16 0.03 285);
+  --card: oklch(0.12 0.02 280);
+  --card-foreground: oklch(0.97 0.01 300);
+  --popover: oklch(0.12 0.02 280);
+  --popover-foreground: oklch(0.97 0.01 300);
 
-  --primary: oklch(0.72 0.18 230);          /* aqua sky */
-  --primary-foreground: oklch(0.13 0.03 250);
-  --secondary: oklch(0.30 0.05 250);
-  --secondary-foreground: oklch(0.97 0.01 220);
-  --muted: oklch(0.26 0.04 250);
-  --muted-foreground: oklch(0.74 0.02 230);
-  --accent: oklch(0.82 0.20 160);           /* lime aurora */
-  --accent-foreground: oklch(0.13 0.03 250);
-  --destructive: oklch(0.65 0.22 25);
+  --primary: oklch(0.68 0.26 15);            /* hot magenta-red */
+  --primary-foreground: oklch(0.98 0.01 300);
+  --secondary: oklch(0.22 0.04 285);
+  --secondary-foreground: oklch(0.97 0.01 300);
+  --muted: oklch(0.18 0.03 285);
+  --muted-foreground: oklch(0.72 0.03 290);
+  --accent: oklch(0.78 0.18 220);            /* cyan streak */
+  --accent-foreground: oklch(0.10 0.02 280);
+  --destructive: oklch(0.65 0.24 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.50 0.10 230 / 35%);
-  --input: oklch(0.30 0.04 250);
-  --ring: oklch(0.72 0.18 230);
+  --border: oklch(0.55 0.15 320 / 30%);
+  --input: oklch(0.22 0.04 285);
+  --ring: oklch(0.68 0.26 15);
 
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Aurora gradients & glossy chrome shadows */
-  --gradient-ember: linear-gradient(135deg,
-    oklch(0.78 0.18 200) 0%,
-    oklch(0.72 0.20 230) 40%,
-    oklch(0.65 0.22 290) 100%);
+  /* Prismatic chroma gradients */
+  --gradient-ember: linear-gradient(100deg,
+    oklch(0.72 0.22 260) 0%,
+    oklch(0.78 0.18 220) 20%,
+    oklch(0.82 0.20 140) 40%,
+    oklch(0.85 0.20 80) 60%,
+    oklch(0.70 0.26 30) 80%,
+    oklch(0.62 0.28 350) 100%);
   --gradient-aurora: conic-gradient(from 200deg at 60% 40%,
-    oklch(0.78 0.20 180) 0deg,
-    oklch(0.82 0.20 160) 60deg,
-    oklch(0.72 0.18 230) 140deg,
-    oklch(0.65 0.22 290) 220deg,
-    oklch(0.78 0.18 330) 300deg,
-    oklch(0.78 0.20 180) 360deg);
-  --gradient-rim: radial-gradient(80% 60% at 50% 0%, oklch(0.55 0.18 230 / 55%), transparent 70%);
+    oklch(0.72 0.22 260) 0deg,
+    oklch(0.78 0.18 220) 50deg,
+    oklch(0.82 0.20 140) 120deg,
+    oklch(0.85 0.20 80) 180deg,
+    oklch(0.70 0.26 30) 240deg,
+    oklch(0.62 0.28 350) 310deg,
+    oklch(0.72 0.22 260) 360deg);
+  --gradient-rim: radial-gradient(80% 60% at 50% 0%, oklch(0.62 0.28 350 / 50%), transparent 70%);
   --gradient-glass: linear-gradient(180deg,
-    oklch(1 0 0 / 18%) 0%,
-    oklch(1 0 0 / 4%) 45%,
+    oklch(1 0 0 / 14%) 0%,
+    oklch(1 0 0 / 3%) 45%,
     oklch(1 0 0 / 0%) 50%,
-    oklch(1 0 0 / 8%) 100%);
-  --gradient-grid: linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
-                   linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
-  --shadow-glow: 0 0 0 1px oklch(0.72 0.18 230 / 45%), 0 20px 60px -20px oklch(0.72 0.18 230 / 55%), 0 0 80px -10px oklch(0.82 0.20 160 / 30%);
-  --shadow-elev: 0 30px 80px -30px oklch(0 0 0 / 70%);
-  --shadow-gloss: inset 0 1px 0 oklch(1 0 0 / 35%), inset 0 -20px 30px -20px oklch(0 0 0 / 40%);
+    oklch(1 0 0 / 6%) 100%);
+  --gradient-grid: linear-gradient(to right, oklch(1 0 0 / 3%) 1px, transparent 1px),
+                   linear-gradient(to bottom, oklch(1 0 0 / 3%) 1px, transparent 1px);
+  --shadow-glow: 0 0 0 1px oklch(0.68 0.26 15 / 45%), 0 20px 60px -20px oklch(0.62 0.28 350 / 55%), 0 0 80px -10px oklch(0.78 0.18 220 / 30%);
+  --shadow-elev: 0 30px 80px -30px oklch(0 0 0 / 80%);
+  --shadow-gloss: inset 0 1px 0 oklch(1 0 0 / 30%), inset 0 -20px 30px -20px oklch(0 0 0 / 50%);
   --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
