@@ -33,9 +33,6 @@ export function SiteHeader() {
           <span className="relative inline-flex h-7 w-7 items-center justify-center rounded-md bg-ember text-primary-foreground shadow-glow">
             <span className="font-mono text-[11px] font-bold">OH</span>
           </span>
-          <span className="hidden sm:inline text-foreground/90">
-            Omar Habib
-          </span>
         </Link>
 
         <nav
