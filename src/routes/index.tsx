@@ -168,16 +168,15 @@ function Home() {
           </div>
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              ◆ About
+              About
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-              A student, a developer, a player first.
+              A bit about me.
             </h2>
             <p className="mt-6 text-pretty text-muted-foreground">
-              Currently in my second year at the Amsterdam University of Applied Sciences (HvA),
-              I focus on game development, programming and interactive design. I enjoy building
-              tense systems , survival horror, bullet hell, multiplayer puzzle , where mechanics
-              tell as much story as the art does.
+              Second-year at HvA. I like making games that feel tense , survival horror,
+              bullet hell, the odd multiplayer experiment. Outside of that I&apos;m usually
+              playing something or breaking it apart to see how it works.
             </p>
             <div className="mt-8 flex gap-3">
               <Link
