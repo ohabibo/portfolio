@@ -236,6 +236,9 @@
   25%      { transform: rotate(4deg)  translate(3%, -2%) scale(1.1); }
   50%      { transform: rotate(10deg) translate(-2%, 3%) scale(1.15); }
   75%      { transform: rotate(-3deg) translate(2%, 1%) scale(1.08); }
+}
+
+
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
