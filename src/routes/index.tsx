@@ -139,10 +139,10 @@ function Home() {
         <div className="mb-12 flex items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              ◆ All Projects · {projects.length}
+              Projects · {projects.length}
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-              Worlds, mechanics &amp; mayhem.
+              Stuff I&apos;ve made.
             </h2>
           </div>
           <Link
