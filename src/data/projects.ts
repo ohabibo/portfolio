@@ -135,12 +135,14 @@ export const projects: Project[] = [
     title: "Flush the AI",
     year: "2026",
     blurb:
-      "Team project from the Dark Tech studio at HvA. I'm the front-end developer , HTML, CSS and JavaScript.",
+      "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
     description:
-      "In-development team project for the Dark Tech studio semester at HvA. I handle the front-end: HTML, CSS and JavaScript. Repository lives on the HvA GitLab for now and will be mirrored to my GitHub later.",
-    tags: ["Team Project", "Front-end", "In Development"],
+      "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition , not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place (water hookup still to come).",
+    tags: ["Team Project", "Front-end", "Installation", "In Development"],
     images: [
-      { src: "/images/FlushTheAI1.jpg", alt: "Flush the AI , concept" },
+      { src: "/images/FlushTheAI-concept.png", alt: "Flush the AI , early concept render" },
+      { src: "/images/FlushTheAI-prototype.png", alt: "Flush the AI , first prototype at the Kennisparade" },
+      { src: "/images/FlushTheAI-build.png", alt: "Flush the AI , current build, not yet hooked up to water" },
     ],
     links: [
       {
@@ -150,4 +152,5 @@ export const projects: Project[] = [
       },
     ],
   },
+
 ];
