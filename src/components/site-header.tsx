@@ -25,15 +25,7 @@ export function SiteHeader() {
         scrolled ? "py-2" : "py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4">
-        <Link
-          to="/"
-          className="group flex items-center gap-2 font-display text-sm font-semibold tracking-wider"
-        >
-          <span className="hidden sm:inline text-foreground/90">
-            Omar Habib
-          </span>
-        </Link>
+      <div className="mx-auto flex max-w-6xl items-center justify-end px-4">
 
         <nav
           className={`glass flex items-center gap-1 rounded-full px-2 py-1 transition-all ${
