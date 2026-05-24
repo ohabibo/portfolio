@@ -31,34 +31,75 @@ function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-aero-wave" aria-hidden />
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
+        <div className="absolute inset-0 bg-grid opacity-40" aria-hidden />
+
+        {/* Chaindive smoke wave , horizontal band of cyan/blue/orange/red haze */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-[18%] h-[70%] overflow-hidden"
+        >
+          {/* Cyan core */}
+          <span
+            className="smoke-streak animate-smoke-a"
+            style={{
+              left: "-10%", top: "30%", width: "55%", height: "55%",
+              background: "radial-gradient(ellipse, oklch(0.80 0.18 220 / 95%), transparent 65%)",
+            }}
+          />
+          {/* Deep blue */}
+          <span
+            className="smoke-streak animate-smoke-b"
+            style={{
+              left: "18%", top: "20%", width: "45%", height: "70%",
+              background: "radial-gradient(ellipse, oklch(0.45 0.22 255 / 90%), transparent 65%)",
+              animationDelay: "-3s",
+            }}
+          />
+          {/* Amber streak */}
+          <span
+            className="smoke-streak animate-smoke-a"
+            style={{
+              left: "38%", top: "35%", width: "40%", height: "50%",
+              background: "radial-gradient(ellipse, oklch(0.78 0.20 75 / 85%), transparent 65%)",
+              animationDelay: "-6s",
+            }}
+          />
+          {/* Red ember */}
+          <span
+            className="smoke-streak animate-smoke-c"
+            style={{
+              left: "55%", top: "25%", width: "45%", height: "60%",
+              background: "radial-gradient(ellipse, oklch(0.58 0.24 25 / 90%), transparent 65%)",
+              animationDelay: "-9s",
+            }}
+          />
+          {/* Magenta tail */}
+          <span
+            className="smoke-streak animate-smoke-b"
+            style={{
+              left: "70%", top: "40%", width: "40%", height: "45%",
+              background: "radial-gradient(ellipse, oklch(0.55 0.22 350 / 80%), transparent 65%)",
+              animationDelay: "-12s",
+            }}
+          />
+          {/* Cyan return on the right */}
+          <span
+            className="smoke-streak animate-smoke-a"
+            style={{
+              left: "82%", top: "30%", width: "35%", height: "55%",
+              background: "radial-gradient(ellipse, oklch(0.78 0.16 215 / 80%), transparent 65%)",
+              animationDelay: "-15s",
+            }}
+          />
+        </div>
+
+        {/* subtle horizon glow under the wave */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
           style={{ background: "var(--gradient-rim)" }}
           aria-hidden
         />
 
-        {/* aurora swirl */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -right-40 h-[640px] w-[640px] rounded-full bg-aurora opacity-30 blur-3xl animate-aurora"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-40 -left-32 h-[520px] w-[520px] rounded-full bg-aurora opacity-25 blur-3xl animate-aurora"
-          style={{ animationDelay: "-7s" }}
-        />
-
-        {/* drifting bubbles */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="bubble animate-float-slow" style={{ width: 120, height: 120, top: "12%", left: "6%" }} />
-          <span className="bubble animate-float-slow" style={{ width: 60, height: 60, top: "65%", left: "12%", animationDelay: "-4s" }} />
-          <span className="bubble animate-float-slow" style={{ width: 90, height: 90, top: "30%", right: "8%", animationDelay: "-9s" }} />
-          <span className="bubble animate-float-slow" style={{ width: 40, height: 40, top: "78%", right: "22%", animationDelay: "-2s" }} />
-          <span className="bubble animate-drift" style={{ width: 28, height: 28, left: "40%", animationDelay: "-5s" }} />
-          <span className="bubble animate-drift" style={{ width: 18, height: 18, left: "72%", animationDelay: "-11s" }} />
-        </div>
 
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-16 md:grid-cols-[1.2fr_1fr] md:items-center md:pt-24">
