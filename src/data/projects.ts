@@ -137,7 +137,7 @@ export const projects: Project[] = [
     blurb:
       "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
     description:
-      "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition , not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place (water hookup still to come).",
+      "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition, not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place (water hookup still to come).",
     tags: ["Team Project", "Front-end", "Installation", "In Development"],
     images: [
       { src: "/images/FlushTheAI-concept.png", alt: "Flush the AI , early concept render" },
