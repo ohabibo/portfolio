@@ -26,7 +26,6 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-end px-4">
-
         <nav
           className={`glass flex items-center gap-1 rounded-full px-2 py-1 transition-all ${
             scrolled ? "shadow-elev" : ""
@@ -39,14 +38,10 @@ export function SiteHeader() {
                 key={l.to}
                 to={l.to}
                 className={`relative rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition-colors sm:text-sm ${
-                  active
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                  active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {active && (
-                  <span className="absolute inset-0 rounded-full bg-ember shadow-glow" />
-                )}
+                {active && <span className="absolute inset-0 rounded-full bg-ember shadow-glow" />}
                 <span className="relative">{l.label}</span>
               </Link>
             );

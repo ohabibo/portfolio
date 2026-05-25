@@ -20,8 +20,15 @@ export const Route = createFileRoute("/")({
 });
 
 const skills = [
-  "Unity", "C#", "MonoGame", "p5.js", "JavaScript", "MySQL",
-  "Git", "Game Design", "Scrum / Agile",
+  "Unity",
+  "C#",
+  "MonoGame",
+  "p5.js",
+  "JavaScript",
+  "MySQL",
+  "Git",
+  "Game Design",
+  "Scrum / Agile",
 ];
 
 function Home() {
@@ -42,7 +49,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-a"
             style={{
-              left: "-10%", top: "30%", width: "55%", height: "55%",
+              left: "-10%",
+              top: "30%",
+              width: "55%",
+              height: "55%",
               background: "radial-gradient(ellipse, oklch(0.80 0.18 220 / 95%), transparent 65%)",
             }}
           />
@@ -50,7 +60,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-b"
             style={{
-              left: "18%", top: "20%", width: "45%", height: "70%",
+              left: "18%",
+              top: "20%",
+              width: "45%",
+              height: "70%",
               background: "radial-gradient(ellipse, oklch(0.45 0.22 255 / 90%), transparent 65%)",
               animationDelay: "-3s",
             }}
@@ -59,7 +72,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-a"
             style={{
-              left: "38%", top: "35%", width: "40%", height: "50%",
+              left: "38%",
+              top: "35%",
+              width: "40%",
+              height: "50%",
               background: "radial-gradient(ellipse, oklch(0.78 0.20 75 / 85%), transparent 65%)",
               animationDelay: "-6s",
             }}
@@ -68,7 +84,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-c"
             style={{
-              left: "55%", top: "25%", width: "45%", height: "60%",
+              left: "55%",
+              top: "25%",
+              width: "45%",
+              height: "60%",
               background: "radial-gradient(ellipse, oklch(0.58 0.24 25 / 90%), transparent 65%)",
               animationDelay: "-9s",
             }}
@@ -77,7 +96,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-b"
             style={{
-              left: "70%", top: "40%", width: "40%", height: "45%",
+              left: "70%",
+              top: "40%",
+              width: "40%",
+              height: "45%",
               background: "radial-gradient(ellipse, oklch(0.55 0.22 350 / 80%), transparent 65%)",
               animationDelay: "-12s",
             }}
@@ -86,7 +108,10 @@ function Home() {
           <span
             className="smoke-streak animate-smoke-a"
             style={{
-              left: "82%", top: "30%", width: "35%", height: "55%",
+              left: "82%",
+              top: "30%",
+              width: "35%",
+              height: "55%",
               background: "radial-gradient(ellipse, oklch(0.78 0.16 215 / 80%), transparent 65%)",
               animationDelay: "-15s",
             }}
@@ -99,8 +124,6 @@ function Home() {
           style={{ background: "var(--gradient-rim)" }}
           aria-hidden
         />
-
-
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-16 md:grid-cols-[1.2fr_1fr] md:items-center md:pt-24">
           <div>
@@ -130,8 +153,8 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              Game development student at HvA in Amsterdam. I work in Unity, MonoGame and p5.js,
-              and on the side I do front-end with HTML, CSS and JavaScript.
+              Game development student at HvA in Amsterdam. I work in Unity, MonoGame and p5.js, and
+              on the side I do front-end with HTML, CSS and JavaScript.
             </motion.p>
 
             <motion.div
@@ -169,9 +192,30 @@ function Home() {
               transition={{ duration: 1, delay: 0.5 }}
               className="mt-12 flex items-center gap-6 text-xs text-muted-foreground"
             >
-              <a href="https://github.com/ohabibo" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub ↗</a>
-              <a href="https://linkedin.com/in/omar-habib-a0abbb194" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn ↗</a>
-              <a href="https://ohabibo.itch.io/" target="_blank" rel="noreferrer" className="hover:text-foreground">Itch.io ↗</a>
+              <a
+                href="https://github.com/ohabibo"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-foreground"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://linkedin.com/in/omar-habib-a0abbb194"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-foreground"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://ohabibo.itch.io/"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-foreground"
+              >
+                Itch.io ↗
+              </a>
             </motion.div>
           </div>
 
@@ -182,7 +226,10 @@ function Home() {
             transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto aspect-[4/5] w-full max-w-sm"
           >
-            <div className="absolute -inset-3 rounded-3xl bg-ember opacity-30 blur-2xl" aria-hidden />
+            <div
+              className="absolute -inset-3 rounded-3xl bg-ember opacity-30 blur-2xl"
+              aria-hidden
+            />
             <div className="relative h-full w-full overflow-hidden rounded-3xl border border-border/60 shadow-elev animate-float">
               <img
                 src="/images/Omar1.jpg"
@@ -240,18 +287,20 @@ function Home() {
       <section className="border-t border-border/60 bg-surface/30">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 md:grid-cols-[1fr_1.4fr] md:items-center">
           <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/60">
-            <img src="/images/Omar3.jpg" alt="Omar at work" className="h-full w-full object-cover" />
+            <img
+              src="/images/Omar3.jpg"
+              alt="Omar at work"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              ◆ About
-            </p>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">◆ About</p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
               A student who&apos;d rather be playing.
             </h2>
             <p className="mt-6 text-pretty text-muted-foreground">
-              Second-year at HvA in Amsterdam. I like building tense little systems , horror,
-              bullet hell, puzzle co-op , where the mechanics do most of the talking.
+              Second-year at HvA in Amsterdam. I like building tense little systems , horror, bullet
+              hell, puzzle co-op , where the mechanics do most of the talking.
             </p>
             <div className="mt-8 flex gap-3">
               <Link

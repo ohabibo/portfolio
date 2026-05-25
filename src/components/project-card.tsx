@@ -14,8 +14,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const total = slides.length;
   const slide = slides[current];
 
-  const go = (dir: number) =>
-    setCurrent((c) => (c + dir + total) % total);
+  const go = (dir: number) => setCurrent((c) => (c + dir + total) % total);
 
   return (
     <motion.article
@@ -109,9 +108,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
       <div className="space-y-4 p-6">
         <header className="flex items-start justify-between gap-4">
-          <h3 className="font-display text-xl font-semibold leading-tight">
-            {project.title}
-          </h3>
+          <h3 className="font-display text-xl font-semibold leading-tight">{project.title}</h3>
         </header>
 
         <p className="text-sm leading-relaxed text-muted-foreground text-pretty">

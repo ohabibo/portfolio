@@ -47,12 +47,11 @@ function ContactPage() {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-grid" aria-hidden />
       <div className="relative mx-auto max-w-4xl px-4 py-20 sm:py-28">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-          ◆ Contact
-        </p>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">◆ Contact</p>
         <h1 className="mt-3 font-display text-5xl font-semibold leading-[1] sm:text-6xl">
           Let&apos;s build <span className="text-gradient-ember">something</span>
-          <br />worth playing.
+          <br />
+          worth playing.
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-muted-foreground">
           I&apos;m open to internships, freelance gameplay programming and collaborations on
