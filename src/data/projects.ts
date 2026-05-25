@@ -20,11 +20,13 @@ export const projects: Project[] = [
     description:
       "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty , developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
     tags: ["p5.js", "JavaScript", "Arcade"],
-    images: [
-      { src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" },
-    ],
+    images: [{ src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" }],
     links: [
-      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
+      {
+        label: "Play Demo",
+        href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy",
+        primary: true,
+      },
       { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
     ],
   },
@@ -42,7 +44,11 @@ export const projects: Project[] = [
       { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
     ],
     links: [
-      { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
+      {
+        label: "Play Demo",
+        href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR",
+        primary: true,
+      },
       { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
     ],
   },
@@ -50,8 +56,7 @@ export const projects: Project[] = [
     slug: "blastphemy",
     title: "Blastphemy",
     year: "2025",
-    blurb:
-      "Bullet hell where evasion charges your explosive comeback. Built in MonoGame.",
+    blurb: "Bullet hell where evasion charges your explosive comeback. Built in MonoGame.",
     description:
       "A fast bullet hell / heaven game built with MonoGame. The signature Blastphemy bar charges with consecutive successful hits and triggers explosive attacks, turning evasion into offense across challenging boss battles.",
     tags: ["MonoGame", "C#", "Bullet Hell"],
@@ -62,7 +67,11 @@ export const projects: Project[] = [
       { src: "/images/Blastphemy4.png", alt: "Blastphemy 4" },
     ],
     links: [
-      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/project-blastphemy", primary: true },
+      {
+        label: "Play on Itch.io",
+        href: "https://ohabibo.itch.io/project-blastphemy",
+        primary: true,
+      },
       { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
     ],
   },
@@ -120,8 +129,7 @@ export const projects: Project[] = [
       { src: "/images/ProjectAM3.png", alt: "Abomination: Molluscs 3" },
       { src: "/images/ProjectAM4.png", alt: "Abomination: Molluscs 4" },
     ],
-    externalVideo:
-      "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
+    externalVideo: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
     links: [
       {
         label: "Watch Gameplay",
@@ -134,15 +142,20 @@ export const projects: Project[] = [
     slug: "flush-the-ai",
     title: "Flush the AI",
     year: "2026",
-    blurb:
-      "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
+    blurb: "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
     description:
       "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition, not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place (water hookup still to come).",
     tags: ["Team Project", "Front-end", "Installation", "In Development"],
     images: [
       { src: "/images/FlushTheAI-concept.png", alt: "Flush the AI , early concept render" },
-      { src: "/images/FlushTheAI-prototype.png", alt: "Flush the AI , first prototype at the Kennisparade" },
-      { src: "/images/FlushTheAI-build.png", alt: "Flush the AI , current build, not yet hooked up to water" },
+      {
+        src: "/images/FlushTheAI-prototype.png",
+        alt: "Flush the AI , first prototype at the Kennisparade",
+      },
+      {
+        src: "/images/FlushTheAI-build.png",
+        alt: "Flush the AI , current build, not yet hooked up to water",
+      },
     ],
     links: [
       {
@@ -152,5 +165,4 @@ export const projects: Project[] = [
       },
     ],
   },
-
 ];

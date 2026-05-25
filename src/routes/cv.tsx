@@ -46,18 +46,10 @@ const skills = [
   { group: "Craft", items: ["Game Design", "Gameplay Programming", "Systems Design"] },
 ];
 
-function Section({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-6 border-t border-border/60 py-10 md:grid-cols-[180px_1fr]">
-      <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-        ◆ {label}
-      </h2>
+      <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-primary">◆ {label}</h2>
       <div className="space-y-8">{children}</div>
     </section>
   );
@@ -70,9 +62,7 @@ function CVPage() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
           ◆ Curriculum Vitae
         </p>
-        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
-          Omar Habib
-        </h1>
+        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Omar Habib</h1>
         <p className="mt-3 text-muted-foreground">
           Game Developer · Amsterdam, NL · omarhammad130@gmail.com
         </p>
@@ -126,9 +116,7 @@ function CVPage() {
         <div className="grid gap-6 sm:grid-cols-2">
           {skills.map((s) => (
             <div key={s.group}>
-              <h3 className="mb-3 font-display text-sm font-semibold text-foreground">
-                {s.group}
-              </h3>
+              <h3 className="mb-3 font-display text-sm font-semibold text-foreground">{s.group}</h3>
               <div className="flex flex-wrap gap-1.5">
                 {s.items.map((i) => (
                   <span
