@@ -74,14 +74,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Omar Habib , Game Developer" },
+      { title: "Omar Habib, Game Developer" },
       {
         name: "description",
         content:
           "Portfolio of Omar Habib , a game developer studying HBO-ICT Game Development at the Amsterdam University of Applied Sciences.",
       },
       { name: "author", content: "Omar Habib" },
-      { property: "og:title", content: "Omar Habib , Game Developer" },
+      { property: "og:title", content: "Omar Habib, Game Developer" },
       {
         property: "og:description",
         content:
@@ -89,6 +89,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Omar Habib, Game Developer" },
+      { name: "description", content: "A personal portfolio website. With the intention to be made for to qualify in the workfield." },
+      { property: "og:description", content: "A personal portfolio website. With the intention to be made for to qualify in the workfield." },
+      { name: "twitter:description", content: "A personal portfolio website. With the intention to be made for to qualify in the workfield." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2ca898d1-4488-45b2-abe0-a06344d70ac3/id-preview-a7f7715a--7a90c52b-b7a2-4ebc-9c54-6f3f1d136590.lovable.app-1779703556232.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2ca898d1-4488-45b2-abe0-a06344d70ac3/id-preview-a7f7715a--7a90c52b-b7a2-4ebc-9c54-6f3f1d136590.lovable.app-1779703556232.png" },
     ],
     links: [
       {
