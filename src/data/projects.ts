@@ -98,7 +98,7 @@ export const projects: Project[] = [
   {
     slug: "sneaky-birds",
     title: "Sneaky Birds",
-    year: "2024 – 2025",
+    year: "2025",
     blurb: "A 3D twist on Flappy Bird with dynamic cameras and ambush mechanics.",
     description:
       "A Unity 3D reinterpretation of Flappy Bird featuring dynamic camera switching, adaptive pipe generation, enemy ambush mechanics and player shooting. Includes high score tracking for competitive play.",
