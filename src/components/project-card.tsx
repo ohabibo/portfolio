@@ -18,17 +18,20 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const onTime = () => {
-      setProgress(v.currentTime);
-      setDuration(v.duration || 0);
+    const onTime = () => setProgress(v.currentTime);
+    const onDur = () => {
+      if (isFinite(v.duration)) setDuration(v.duration);
     };
     const onEnd = () => setPlaying(false);
     v.addEventListener("timeupdate", onTime);
-    v.addEventListener("loadedmetadata", onTime);
+    v.addEventListener("loadedmetadata", onDur);
+    v.addEventListener("durationchange", onDur);
     v.addEventListener("ended", onEnd);
+    onDur();
     return () => {
       v.removeEventListener("timeupdate", onTime);
-      v.removeEventListener("loadedmetadata", onTime);
+      v.removeEventListener("loadedmetadata", onDur);
+      v.removeEventListener("durationchange", onDur);
       v.removeEventListener("ended", onEnd);
     };
   }, []);
