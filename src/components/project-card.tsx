@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Pause, Volume2, VolumeX, Maximize2, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 type Slide =
@@ -8,209 +8,21 @@ type Slide =
   | { type: "video"; src: string; poster?: string };
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const seekBarRef = useRef<HTMLDivElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [seekProgress, setSeekProgress] = useState(0);
-  const [isSeeking, setIsSeeking] = useState(false);
-  const [duration, setDuration] = useState(0);
-  const [hovering, setHovering] = useState(false);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const onTime = () => {
-      setProgress(v.currentTime);
-    };
-    const onDur = () => {
-      if (isFinite(v.duration)) setDuration(v.duration);
-    };
-    const onEnd = () => setPlaying(false);
-    v.addEventListener("timeupdate", onTime);
-    v.addEventListener("loadedmetadata", onDur);
-    v.addEventListener("durationchange", onDur);
-    v.addEventListener("ended", onEnd);
-    onDur();
-    return () => {
-      v.removeEventListener("timeupdate", onTime);
-      v.removeEventListener("loadedmetadata", onDur);
-      v.removeEventListener("durationchange", onDur);
-      v.removeEventListener("ended", onEnd);
-    };
-  }, []);
-
-  const toggle = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
-
-  const fmt = (s: number) => {
-    if (!isFinite(s)) return "0:00";
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60).toString().padStart(2, "0");
-    return `${m}:${sec}`;
-  };
-
-  const enterFullscreen = () => {
-    const v = videoRef.current;
-    if (v && v.requestFullscreen) v.requestFullscreen();
-  };
-
-  const commitSeek = (time: number) => {
-    const v = videoRef.current;
-    if (!v || !isFinite(time)) return;
-    const nextTime = duration > 0 ? Math.min(Math.max(time, 0), duration) : Math.max(time, 0);
-    v.currentTime = nextTime;
-    setProgress(nextTime);
-    setSeekProgress(nextTime);
-  };
-
-  const scrubToClientX = (clientX: number) => {
-    const bar = seekBarRef.current;
-    if (!bar || duration <= 0) return;
-    const rect = bar.getBoundingClientRect();
-    const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
-    commitSeek(ratio * duration);
-  };
-
-  const displayProgress = isSeeking ? seekProgress : progress;
-  const progressPercent = duration > 0 ? Math.min(Math.max(displayProgress / duration, 0), 1) * 100 : 0;
-
   return (
     <div
-      className="group/video relative h-full w-full"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
+      className="relative h-full w-full bg-background"
       onClick={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
+      onPointerUp={(e) => e.stopPropagation()}
     >
       <video
-        ref={videoRef}
         src={src}
         poster={poster}
-        muted={muted}
+        controls
         playsInline
         preload="metadata"
-        onClick={toggle}
-        className="h-full w-full cursor-pointer object-cover"
+        className="h-full w-full object-contain"
       />
-
-      {/* Big center play button when paused */}
-      {!playing && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label="Play video"
-          className="absolute inset-0 grid place-items-center bg-background/30 transition-colors hover:bg-background/40"
-        >
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-glow">
-            <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
-          </span>
-        </button>
-      )}
-
-      {/* Controls bar */}
-      <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent p-3 transition-opacity duration-300 ${
-          hovering || !playing ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="pointer-events-auto flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? "Pause" : "Play"}
-            className="grid h-8 w-8 place-items-center rounded-full bg-foreground/10 text-foreground hover:bg-primary hover:text-primary-foreground"
-          >
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" fill="currentColor" />}
-          </button>
-
-          <span className="font-mono text-[10px] text-foreground/80">
-            {fmt(progress)} / {fmt(duration)}
-          </span>
-
-          <div
-            ref={seekBarRef}
-            role="slider"
-            tabIndex={0}
-            aria-label="Seek"
-            aria-valuemin={0}
-            aria-valuemax={Math.floor(duration || 0)}
-            aria-valuenow={Math.floor(displayProgress)}
-            aria-valuetext={`${fmt(displayProgress)} / ${fmt(duration)}`}
-            onPointerDown={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              setIsSeeking(true);
-              e.currentTarget.setPointerCapture(e.pointerId);
-              scrubToClientX(e.clientX);
-            }}
-            onPointerMove={(e) => {
-              if (!isSeeking) return;
-              e.stopPropagation();
-              scrubToClientX(e.clientX);
-            }}
-            onPointerUp={(e) => {
-              e.stopPropagation();
-              setIsSeeking(false);
-              scrubToClientX(e.clientX);
-            }}
-            onPointerCancel={(e) => {
-              e.stopPropagation();
-              setIsSeeking(false);
-            }}
-            onMouseDown={(e) => e.stopPropagation()}
-            onTouchStart={(e) => e.stopPropagation()}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-                e.preventDefault();
-                commitSeek(progress + 5);
-              }
-              if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-                e.preventDefault();
-                commitSeek(progress - 5);
-              }
-            }}
-            className="group/seek relative h-5 flex-1 cursor-pointer touch-none outline-none"
-          >
-            <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/20" />
-            <span
-              className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary"
-              style={{ width: `${progressPercent}%` }}
-            />
-            <span
-              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-glow opacity-0 transition-opacity group-hover/seek:opacity-100 group-focus/seek:opacity-100"
-              style={{ left: `${progressPercent}%` }}
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMuted((m) => !m)}
-            aria-label={muted ? "Unmute" : "Mute"}
-            className="grid h-8 w-8 place-items-center rounded-full bg-foreground/10 text-foreground hover:bg-primary hover:text-primary-foreground"
-          >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={enterFullscreen}
-            aria-label="Fullscreen"
-            className="grid h-8 w-8 place-items-center rounded-full bg-foreground/10 text-foreground hover:bg-primary hover:text-primary-foreground"
-          >
-            <Maximize2 className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
