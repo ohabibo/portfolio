@@ -9,29 +9,33 @@ type Slide =
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const [playbackSrc, setPlaybackSrc] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-    let objectUrl: string | undefined;
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
 
     setPlaybackSrc(null);
+    setLoadError(false);
 
-    fetch(src)
-      .then((response) => {
+    const loadSeekableVideo = async () => {
+      try {
+        const response = await fetch(src, { cache: "force-cache", signal: controller.signal });
         if (!response.ok) throw new Error("Video failed to load");
-        return response.blob();
-      })
-      .then((blob) => {
-        if (cancelled) return;
+        const blob = await response.blob();
+        if (controller.signal.aborted) return;
+
         objectUrl = URL.createObjectURL(blob);
         setPlaybackSrc(objectUrl);
-      })
-      .catch(() => {
-        if (!cancelled) setPlaybackSrc(src);
-      });
+      } catch {
+        if (!controller.signal.aborted) setLoadError(true);
+      }
+    };
+
+    loadSeekableVideo();
 
     return () => {
-      cancelled = true;
+      controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [src]);
@@ -49,10 +53,15 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
           src={playbackSrc}
           poster={poster}
           controls
+          data-playback-source="blob"
           playsInline
           preload="auto"
           className="h-full w-full object-contain"
         />
+      ) : loadError ? (
+        <div className="grid h-full w-full place-items-center px-6 text-center text-sm text-muted-foreground">
+          Video could not load. Refresh to try again.
+        </div>
       ) : (
         <div className="relative h-full w-full">
           {poster && <img src={poster} alt="Video preview" className="h-full w-full object-contain" />}
