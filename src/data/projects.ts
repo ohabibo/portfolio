@@ -158,6 +158,10 @@ export const projects: Project[] = [
         alt: "Flush the AI , current build, not yet hooked up to water",
       },
     ],
+    video: {
+      src: "/images/FlushTheAI-demo.mp4",
+      poster: "/images/FlushTheAI-build.png",
+    },
     links: [
       {
         label: "GitLab (HvA)",
