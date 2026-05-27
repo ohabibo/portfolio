@@ -116,11 +116,23 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
             type="range"
             min={0}
             max={duration || 0}
-            step={0.1}
-            value={progress}
+            step="any"
+            value={Math.min(progress, duration || 0)}
+            onPointerDown={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            onInput={(e) => {
+              const v = videoRef.current;
+              const t = Number((e.target as HTMLInputElement).value);
+              if (v && isFinite(t)) {
+                v.currentTime = t;
+                setProgress(t);
+              }
+            }}
             onChange={(e) => {
               const v = videoRef.current;
-              if (v) v.currentTime = Number(e.target.value);
+              const t = Number(e.target.value);
+              if (v && isFinite(t)) v.currentTime = t;
             }}
             className="h-1 flex-1 cursor-pointer accent-primary"
             aria-label="Seek"
