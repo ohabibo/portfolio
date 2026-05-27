@@ -8,6 +8,38 @@ type Slide =
   | { type: "video"; src: string; poster?: string };
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
+  const [playbackSrc, setPlaybackSrc] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+
+    setPlaybackSrc(null);
+    setLoadError(false);
+
+    const loadSeekableVideo = async () => {
+      try {
+        const response = await fetch(src, { cache: "force-cache", signal: controller.signal });
+        if (!response.ok) throw new Error("Video failed to load");
+        const blob = await response.blob();
+        if (controller.signal.aborted) return;
+
+        objectUrl = URL.createObjectURL(blob);
+        setPlaybackSrc(objectUrl);
+      } catch {
+        if (!controller.signal.aborted) setLoadError(true);
+      }
+    };
+
+    loadSeekableVideo();
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [src]);
+
   return (
     <div
       className="relative h-full w-full bg-background"
@@ -15,14 +47,29 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
       onPointerDown={(e) => e.stopPropagation()}
       onPointerUp={(e) => e.stopPropagation()}
     >
-      <video
-        src={src}
-        poster={poster}
-        controls
-        playsInline
-        preload="metadata"
-        className="h-full w-full object-contain"
-      />
+      {playbackSrc ? (
+        <video
+          key={playbackSrc}
+          src={playbackSrc}
+          poster={poster}
+          controls
+          data-playback-source="blob"
+          playsInline
+          preload="auto"
+          className="h-full w-full object-contain"
+        />
+      ) : loadError ? (
+        <div className="grid h-full w-full place-items-center px-6 text-center text-sm text-muted-foreground">
+          Video could not load. Refresh to try again.
+        </div>
+      ) : (
+        <div className="relative h-full w-full">
+          {poster && <img src={poster} alt="Video preview" className="h-full w-full object-contain" />}
+          <div className="absolute inset-x-0 bottom-0 bg-background/85 px-4 py-3 font-mono text-[11px] text-foreground/80">
+            Loading video controls…
+          </div>
+        </div>
+      )}
     </div>
   );
 }
