@@ -156,6 +156,7 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
               commitSeek(Number(e.currentTarget.value));
             }}
             onKeyUp={(e) => {
+              seekingRef.current = false;
               commitSeek(Number(e.currentTarget.value));
             }}
             onMouseDown={(e) => e.stopPropagation()}
