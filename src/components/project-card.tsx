@@ -347,7 +347,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </span>
 
           {/* counter */}
-          {total > 1 && (
+          {slide.type === "image" && total > 1 && (
             <div className="pointer-events-none absolute right-4 top-4 flex items-center gap-2">
               <span className="rounded-full glass px-2.5 py-1 font-mono text-[11px] text-foreground/80">
                 {current + 1}/{total}
@@ -356,7 +356,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
 
           {/* arrows */}
-          {total > 1 && (
+          {slide.type === "image" && total > 1 && (
             <>
               <button
                 type="button"
