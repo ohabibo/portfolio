@@ -135,22 +135,34 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
               e.stopPropagation();
               seekingRef.current = true;
               setSeekProgress(Number(e.currentTarget.value));
+              e.currentTarget.setPointerCapture(e.pointerId);
             }}
             onPointerUp={(e) => {
               e.stopPropagation();
               seekingRef.current = false;
               commitSeek(Number(e.currentTarget.value));
             }}
+            onPointerCancel={(e) => {
+              e.stopPropagation();
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
+            onFocus={(e) => {
+              seekingRef.current = true;
+              setSeekProgress(Number(e.currentTarget.value));
+            }}
+            onBlur={(e) => {
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
+            onKeyUp={(e) => {
+              commitSeek(Number(e.currentTarget.value));
+            }}
             onMouseDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
-            onInput={(e) => {
-              const t = Number((e.target as HTMLInputElement).value);
-              if (isFinite(t)) setSeekProgress(t);
-            }}
             onChange={(e) => {
               const t = Number(e.target.value);
-              seekingRef.current = false;
-              commitSeek(t);
+              if (isFinite(t)) setSeekProgress(t);
             }}
             className="h-1 flex-1 cursor-pointer accent-primary"
             aria-label="Seek"
