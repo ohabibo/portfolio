@@ -9,11 +9,11 @@ type Slide =
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const seekingRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [seekProgress, setSeekProgress] = useState(0);
+  const [isSeeking, setIsSeeking] = useState(false);
   const [duration, setDuration] = useState(0);
   const [hovering, setHovering] = useState(false);
 
@@ -21,7 +21,7 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
     const v = videoRef.current;
     if (!v) return;
     const onTime = () => {
-      if (!seekingRef.current) setProgress(v.currentTime);
+      setProgress(v.currentTime);
     };
     const onDur = () => {
       if (isFinite(v.duration)) setDuration(v.duration);
@@ -67,11 +67,18 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const commitSeek = (time: number) => {
     const v = videoRef.current;
     if (!v || !isFinite(time)) return;
-    v.currentTime = time;
+    if (duration > 0) v.currentTime = Math.min(Math.max(time, 0), duration);
+    setProgress(time);
+    setSeekProgress(time);
+  };
+
+  const previewSeek = (time: number) => {
+    if (!isFinite(time)) return;
+    setSeekProgress(time);
     setProgress(time);
   };
 
-  const displayProgress = seekingRef.current ? seekProgress : progress;
+  const displayProgress = isSeeking ? seekProgress : progress;
 
   return (
     <div
@@ -133,37 +140,37 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
             value={Math.min(displayProgress, duration || 0)}
             onPointerDown={(e) => {
               e.stopPropagation();
-              seekingRef.current = true;
+              setIsSeeking(true);
               setSeekProgress(Number(e.currentTarget.value));
-              e.currentTarget.setPointerCapture(e.pointerId);
             }}
             onPointerUp={(e) => {
               e.stopPropagation();
-              seekingRef.current = false;
+              setIsSeeking(false);
               commitSeek(Number(e.currentTarget.value));
             }}
             onPointerCancel={(e) => {
               e.stopPropagation();
-              seekingRef.current = false;
+              setIsSeeking(false);
               commitSeek(Number(e.currentTarget.value));
             }}
             onFocus={(e) => {
-              seekingRef.current = true;
+              setIsSeeking(true);
               setSeekProgress(Number(e.currentTarget.value));
             }}
             onBlur={(e) => {
-              seekingRef.current = false;
+              setIsSeeking(false);
               commitSeek(Number(e.currentTarget.value));
             }}
             onKeyUp={(e) => {
-              seekingRef.current = false;
+              setIsSeeking(false);
               commitSeek(Number(e.currentTarget.value));
             }}
             onMouseDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
+            onInput={(e) => previewSeek(Number(e.currentTarget.value))}
             onChange={(e) => {
               const t = Number(e.target.value);
-              if (isFinite(t)) setSeekProgress(t);
+              if (isFinite(t)) commitSeek(t);
             }}
             className="h-1 flex-1 cursor-pointer accent-primary"
             aria-label="Seek"
