@@ -124,16 +124,16 @@ export const projects: Project[] = [
       "Survival horror with action elements, heavily inspired by Resident Evil 3: Nemesis. Built on the HORROR SYSTEM Framework by VEXKAN. Originally a solo prototype, now expanded in collaboration with a team , atmospheric horror, tense combat and immersive survival gameplay.",
     tags: ["Unity", "C#", "Survival Horror", "Team Project"],
     images: [
-      { src: "/images/ProjectAM1.png", alt: "Abomination: Molluscs 1" },
-      { src: "/images/ProjectAM2.png", alt: "Abomination: Molluscs 2" },
-      { src: "/images/ProjectAM3.png", alt: "Abomination: Molluscs 3" },
-      { src: "/images/ProjectAM4.png", alt: "Abomination: Molluscs 4" },
+      { src: "/images/ProjectAM5.png", alt: "Abomination: Molluscs 1" },
+      { src: "/images/ProjectAM6.png", alt: "Abomination: Molluscs 2" },
+      { src: "/images/ProjectAM7.png", alt: "Abomination: Molluscs 3" },
+      { src: "/images/ProjectAM8.png", alt: "Abomination: Molluscs 4" },
+      { src: "/images/ProjectAM9.png", alt: "Abomination: Molluscs 5" },
     ],
-    externalVideo: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
     links: [
       {
-        label: "Watch Gameplay",
-        href: "https://drive.google.com/file/d/1-kpFuTyryoMUiQD2oqAVklDE9GRA3O8Y/view",
+        label: "GitHub",
+        href: "https://github.com/ohabibo/BossProjectAM",
         primary: true,
       },
     ],
