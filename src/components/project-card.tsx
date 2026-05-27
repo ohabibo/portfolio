@@ -70,6 +70,7 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
         poster={poster}
         muted={muted}
         playsInline
+        preload="metadata"
         onClick={toggle}
         className="h-full w-full cursor-pointer object-cover"
       />
