@@ -8,13 +8,13 @@ type Slide =
   | { type: "video"; src: string; poster?: string };
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
-  const [playbackSrc, setPlaybackSrc] = useState(src);
+  const [playbackSrc, setPlaybackSrc] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     let objectUrl: string | undefined;
 
-    setPlaybackSrc(src);
+    setPlaybackSrc(null);
 
     fetch(src)
       .then((response) => {
@@ -43,14 +43,24 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
       onPointerDown={(e) => e.stopPropagation()}
       onPointerUp={(e) => e.stopPropagation()}
     >
-      <video
-        src={playbackSrc}
-        poster={poster}
-        controls
-        playsInline
-        preload="metadata"
-        className="h-full w-full object-contain"
-      />
+      {playbackSrc ? (
+        <video
+          key={playbackSrc}
+          src={playbackSrc}
+          poster={poster}
+          controls
+          playsInline
+          preload="auto"
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <div className="relative h-full w-full">
+          {poster && <img src={poster} alt="Video preview" className="h-full w-full object-contain" />}
+          <div className="absolute inset-x-0 bottom-0 bg-background/85 px-4 py-3 font-mono text-[11px] text-foreground/80">
+            Loading video controls…
+          </div>
+        </div>
+      )}
     </div>
   );
 }
