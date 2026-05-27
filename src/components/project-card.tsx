@@ -195,7 +195,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </span>
 
           {/* counter */}
-          {slide.type === "image" && total > 1 && (
+          {total > 1 && (
             <div className="pointer-events-none absolute right-4 top-4 flex items-center gap-2">
               <span className="rounded-full glass px-2.5 py-1 font-mono text-[11px] text-foreground/80">
                 {current + 1}/{total}
@@ -204,13 +204,15 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
 
           {/* arrows */}
-          {slide.type === "image" && total > 1 && (
+          {total > 1 && (
             <>
               <button
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous slide"
-                className="absolute left-3 top-1/2 z-10 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full glass text-foreground opacity-0 transition-all duration-300 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                className={`absolute left-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full glass text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground ${
+                  slide.type === "video" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                }`}
               >
                 ‹
               </button>
@@ -218,11 +220,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next slide"
-                className="absolute right-3 top-1/2 z-10 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full glass text-foreground opacity-0 transition-all duration-300 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                className={`absolute right-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full glass text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground ${
+                  slide.type === "video" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                }`}
               >
                 ›
               </button>
-              <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5">
+              {slide.type === "image" && <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5">
                 {slides.map((_, i) => (
                   <button
                     key={i}
@@ -233,7 +237,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                     }`}
                   />
                 ))}
-              </div>
+              </div>}
             </>
           )}
         </div>
