@@ -9,6 +9,7 @@ type Slide =
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const seekBarRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -67,18 +68,22 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const commitSeek = (time: number) => {
     const v = videoRef.current;
     if (!v || !isFinite(time)) return;
-    if (duration > 0) v.currentTime = Math.min(Math.max(time, 0), duration);
-    setProgress(time);
-    setSeekProgress(time);
+    const nextTime = duration > 0 ? Math.min(Math.max(time, 0), duration) : Math.max(time, 0);
+    v.currentTime = nextTime;
+    setProgress(nextTime);
+    setSeekProgress(nextTime);
   };
 
-  const previewSeek = (time: number) => {
-    if (!isFinite(time)) return;
-    setSeekProgress(time);
-    setProgress(time);
+  const scrubToClientX = (clientX: number) => {
+    const bar = seekBarRef.current;
+    if (!bar || duration <= 0) return;
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+    commitSeek(ratio * duration);
   };
 
   const displayProgress = isSeeking ? seekProgress : progress;
+  const progressPercent = duration > 0 ? Math.min(Math.max(displayProgress / duration, 0), 1) * 100 : 0;
 
   return (
     <div
@@ -132,49 +137,60 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
             {fmt(progress)} / {fmt(duration)}
           </span>
 
-          <input
-            type="range"
-            min={0}
-            max={duration || 0}
-            step="any"
-            value={Math.min(displayProgress, duration || 0)}
+          <div
+            ref={seekBarRef}
+            role="slider"
+            tabIndex={0}
+            aria-label="Seek"
+            aria-valuemin={0}
+            aria-valuemax={Math.floor(duration || 0)}
+            aria-valuenow={Math.floor(displayProgress)}
+            aria-valuetext={`${fmt(displayProgress)} / ${fmt(duration)}`}
             onPointerDown={(e) => {
               e.stopPropagation();
+              e.preventDefault();
               setIsSeeking(true);
-              setSeekProgress(Number(e.currentTarget.value));
+              e.currentTarget.setPointerCapture(e.pointerId);
+              scrubToClientX(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (!isSeeking) return;
+              e.stopPropagation();
+              scrubToClientX(e.clientX);
             }}
             onPointerUp={(e) => {
               e.stopPropagation();
               setIsSeeking(false);
-              commitSeek(Number(e.currentTarget.value));
+              scrubToClientX(e.clientX);
             }}
             onPointerCancel={(e) => {
               e.stopPropagation();
               setIsSeeking(false);
-              commitSeek(Number(e.currentTarget.value));
-            }}
-            onFocus={(e) => {
-              setIsSeeking(true);
-              setSeekProgress(Number(e.currentTarget.value));
-            }}
-            onBlur={(e) => {
-              setIsSeeking(false);
-              commitSeek(Number(e.currentTarget.value));
-            }}
-            onKeyUp={(e) => {
-              setIsSeeking(false);
-              commitSeek(Number(e.currentTarget.value));
             }}
             onMouseDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
-            onInput={(e) => previewSeek(Number(e.currentTarget.value))}
-            onChange={(e) => {
-              const t = Number(e.target.value);
-              if (isFinite(t)) commitSeek(t);
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                e.preventDefault();
+                commitSeek(progress + 5);
+              }
+              if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                e.preventDefault();
+                commitSeek(progress - 5);
+              }
             }}
-            className="h-1 flex-1 cursor-pointer accent-primary"
-            aria-label="Seek"
-          />
+            className="group/seek relative h-5 flex-1 cursor-pointer touch-none outline-none"
+          >
+            <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/20" />
+            <span
+              className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary"
+              style={{ width: `${progressPercent}%` }}
+            />
+            <span
+              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-glow opacity-0 transition-opacity group-hover/seek:opacity-100 group-focus/seek:opacity-100"
+              style={{ left: `${progressPercent}%` }}
+            />
+          </div>
 
           <button
             type="button"
