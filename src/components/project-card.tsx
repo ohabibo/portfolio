@@ -8,6 +8,34 @@ type Slide =
   | { type: "video"; src: string; poster?: string };
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
+  const [playbackSrc, setPlaybackSrc] = useState(src);
+
+  useEffect(() => {
+    let cancelled = false;
+    let objectUrl: string | undefined;
+
+    setPlaybackSrc(src);
+
+    fetch(src)
+      .then((response) => {
+        if (!response.ok) throw new Error("Video failed to load");
+        return response.blob();
+      })
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setPlaybackSrc(objectUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setPlaybackSrc(src);
+      });
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [src]);
+
   return (
     <div
       className="relative h-full w-full bg-background"
@@ -16,7 +44,7 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
       onPointerUp={(e) => e.stopPropagation()}
     >
       <video
-        src={src}
+        src={playbackSrc}
         poster={poster}
         controls
         playsInline
