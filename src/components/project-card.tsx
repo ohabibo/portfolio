@@ -9,16 +9,20 @@ type Slide =
 
 function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const seekingRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [seekProgress, setSeekProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const onTime = () => setProgress(v.currentTime);
+    const onTime = () => {
+      if (!seekingRef.current) setProgress(v.currentTime);
+    };
     const onDur = () => {
       if (isFinite(v.duration)) setDuration(v.duration);
     };
@@ -59,6 +63,15 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
     const v = videoRef.current;
     if (v && v.requestFullscreen) v.requestFullscreen();
   };
+
+  const commitSeek = (time: number) => {
+    const v = videoRef.current;
+    if (!v || !isFinite(time)) return;
+    v.currentTime = time;
+    setProgress(time);
+  };
+
+  const displayProgress = seekingRef.current ? seekProgress : progress;
 
   return (
     <div
@@ -117,22 +130,40 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
             min={0}
             max={duration || 0}
             step="any"
-            value={Math.min(progress, duration || 0)}
-            onPointerDown={(e) => e.stopPropagation()}
+            value={Math.min(displayProgress, duration || 0)}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              seekingRef.current = true;
+              setSeekProgress(Number(e.currentTarget.value));
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }}
+            onPointerUp={(e) => {
+              e.stopPropagation();
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
+            onPointerCancel={(e) => {
+              e.stopPropagation();
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
+            onFocus={(e) => {
+              seekingRef.current = true;
+              setSeekProgress(Number(e.currentTarget.value));
+            }}
+            onBlur={(e) => {
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
+            onKeyUp={(e) => {
+              seekingRef.current = false;
+              commitSeek(Number(e.currentTarget.value));
+            }}
             onMouseDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
-            onInput={(e) => {
-              const v = videoRef.current;
-              const t = Number((e.target as HTMLInputElement).value);
-              if (v && isFinite(t)) {
-                v.currentTime = t;
-                setProgress(t);
-              }
-            }}
             onChange={(e) => {
-              const v = videoRef.current;
               const t = Number(e.target.value);
-              if (v && isFinite(t)) v.currentTime = t;
+              if (isFinite(t)) setSeekProgress(t);
             }}
             className="h-1 flex-1 cursor-pointer accent-primary"
             aria-label="Seek"
@@ -329,7 +360,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </span>
 
           {/* counter */}
-          {total > 1 && (
+          {slide.type === "image" && total > 1 && (
             <div className="pointer-events-none absolute right-4 top-4 flex items-center gap-2">
               <span className="rounded-full glass px-2.5 py-1 font-mono text-[11px] text-foreground/80">
                 {current + 1}/{total}
@@ -338,7 +369,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
 
           {/* arrows */}
-          {total > 1 && (
+          {slide.type === "image" && total > 1 && (
             <>
               <button
                 type="button"
