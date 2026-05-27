@@ -82,7 +82,7 @@ export const projects: Project[] = [
     blurb:
       "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
     description:
-      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame, deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play and leaderboards.",
+      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame and deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play.",
     tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
     images: [
       { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
