@@ -18,17 +18,20 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const onTime = () => {
-      setProgress(v.currentTime);
-      setDuration(v.duration || 0);
+    const onTime = () => setProgress(v.currentTime);
+    const onDur = () => {
+      if (isFinite(v.duration)) setDuration(v.duration);
     };
     const onEnd = () => setPlaying(false);
     v.addEventListener("timeupdate", onTime);
-    v.addEventListener("loadedmetadata", onTime);
+    v.addEventListener("loadedmetadata", onDur);
+    v.addEventListener("durationchange", onDur);
     v.addEventListener("ended", onEnd);
+    onDur();
     return () => {
       v.removeEventListener("timeupdate", onTime);
-      v.removeEventListener("loadedmetadata", onTime);
+      v.removeEventListener("loadedmetadata", onDur);
+      v.removeEventListener("durationchange", onDur);
       v.removeEventListener("ended", onEnd);
     };
   }, []);
@@ -113,11 +116,23 @@ function VideoPlayer({ src, poster }: { src: string; poster?: string }) {
             type="range"
             min={0}
             max={duration || 0}
-            step={0.1}
-            value={progress}
+            step="any"
+            value={Math.min(progress, duration || 0)}
+            onPointerDown={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            onInput={(e) => {
+              const v = videoRef.current;
+              const t = Number((e.target as HTMLInputElement).value);
+              if (v && isFinite(t)) {
+                v.currentTime = t;
+                setProgress(t);
+              }
+            }}
             onChange={(e) => {
               const v = videoRef.current;
-              if (v) v.currentTime = Number(e.target.value);
+              const t = Number(e.target.value);
+              if (v && isFinite(t)) v.currentTime = t;
             }}
             className="h-1 flex-1 cursor-pointer accent-primary"
             aria-label="Seek"
