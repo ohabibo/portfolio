@@ -258,7 +258,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 onClick={() => go(-1)}
                 aria-label="Previous slide"
                 className={`absolute left-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full glass text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground ${
-                  slide.type === "video" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                  slide.type === "video" ? "opacity-100" : "opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                 }`}
               >
                 ‹
@@ -268,7 +268,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 onClick={() => go(1)}
                 aria-label="Next slide"
                 className={`absolute right-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full glass text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground ${
-                  slide.type === "video" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                  slide.type === "video" ? "opacity-100" : "opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                 }`}
               >
                 ›
