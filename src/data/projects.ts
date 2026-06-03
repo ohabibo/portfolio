@@ -1,3 +1,5 @@
+import flushTheAIInstallation from "@/assets/FlushTheAI-installation.mp4.asset.json";
+
 export type Project = {
   slug: string;
   title: string;
@@ -13,105 +15,34 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "alien-abductors",
-    title: "Alien Abductors",
-    year: "2024",
-    blurb: "A classic arcade Space Invaders reborn in p5.js , my first-year HvA project.",
+    slug: "flush-the-ai",
+    title: "Flush the AI",
+    year: "2026",
+    blurb: "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
     description:
-      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty , developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
-    tags: ["p5.js", "JavaScript", "Arcade"],
-    images: [{ src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" }],
+      "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition, not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). The attached video shows the finished installation in action , note: the on-screen UI is a placeholder mockup and not the final front-end I built. Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place.",
+    tags: ["Team Project", "Front-end", "Installation", "In Development"],
+    images: [
+      { src: "/images/FlushTheAI-concept.png", alt: "Flush the AI , early concept render" },
+      {
+        src: "/images/FlushTheAI-prototype.png",
+        alt: "Flush the AI , first prototype at the Kennisparade",
+      },
+      {
+        src: "/images/FlushTheAI-build.png",
+        alt: "Flush the AI , current build, not yet hooked up to water",
+      },
+    ],
+    video: {
+      src: flushTheAIInstallation.url,
+      poster: "/images/FlushTheAI-build.png",
+    },
     links: [
       {
-        label: "Play Demo",
-        href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy",
+        label: "GitLab (HvA)",
+        href: "https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2025-2026-semester-2/siixooboocaa35",
         primary: true,
       },
-      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
-    ],
-  },
-  {
-    slug: "project-firestrike",
-    title: "Project Firestrike",
-    year: "2024 – 2025",
-    blurb: "A modern reimagining of Contra in p5.js with platforming, AI and bosses.",
-    description:
-      "Modern reimagining of the classic NES Contra built with p5.js. Crouch-aiming, power-up switching, drop-down platforms, soldier and turret AI, boss fights and persistent progression backed by MySQL.",
-    tags: ["p5.js", "JavaScript", "MySQL", "Platformer"],
-    images: [
-      { src: "/images/PFirestrike1.png", alt: "Project Firestrike 1" },
-      { src: "/images/PFirestrike2.png", alt: "Project Firestrike 2" },
-      { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
-    ],
-    links: [
-      {
-        label: "Play Demo",
-        href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR",
-        primary: true,
-      },
-      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
-    ],
-  },
-  {
-    slug: "blastphemy",
-    title: "Blastphemy",
-    year: "2025",
-    blurb: "Bullet hell where evasion charges your explosive comeback. Built in MonoGame.",
-    description:
-      "A fast bullet hell / heaven game built with MonoGame. The signature Blastphemy bar charges with consecutive successful hits and triggers explosive attacks, turning evasion into offense across challenging boss battles.",
-    tags: ["MonoGame", "C#", "Bullet Hell"],
-    images: [
-      { src: "/images/Blastphemy1.png", alt: "Blastphemy 1" },
-      { src: "/images/Blastphemy2.png", alt: "Blastphemy 2" },
-      { src: "/images/Blastphemy3.png", alt: "Blastphemy 3" },
-      { src: "/images/Blastphemy4.png", alt: "Blastphemy 4" },
-    ],
-    links: [
-      {
-        label: "Play on Itch.io",
-        href: "https://ohabibo.itch.io/project-blastphemy",
-        primary: true,
-      },
-      { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
-    ],
-  },
-  {
-    slug: "dizzyblocks",
-    title: "DizzyBlocks",
-    year: "2025",
-    blurb:
-      "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
-    description:
-      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame and deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play.",
-    tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
-    images: [
-      { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
-      { src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
-      { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
-    ],
-    video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
-    links: [
-      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
-    ],
-  },
-  {
-    slug: "sneaky-birds",
-    title: "Sneaky Birds",
-    year: "2025",
-    blurb: "A 3D twist on Flappy Bird with dynamic cameras and ambush mechanics.",
-    description:
-      "A Unity 3D reinterpretation of Flappy Bird featuring dynamic camera switching, adaptive pipe generation, enemy ambush mechanics and player shooting. Includes high score tracking for competitive play.",
-    tags: ["Unity", "C#", "3D"],
-    images: [
-      { src: "/images/SneakyBirds1.png", alt: "Sneaky Birds 1" },
-      { src: "/images/SneakyBirds2.png", alt: "Sneaky Birds 2" },
-      { src: "/images/SneakyBirds3.png", alt: "Sneaky Birds 3" },
-      { src: "/images/SneakyBirds4.png", alt: "Sneaky Birds 4" },
-    ],
-    links: [
-      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/sneaky-birds", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/sneaky-birds" },
     ],
   },
   {
@@ -140,34 +71,105 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "flush-the-ai",
-    title: "Flush the AI",
-    year: "2026",
-    blurb: "Dark Tech studio project at HvA for GenAI Exposed. I handle the front-end.",
+    slug: "sneaky-birds",
+    title: "Sneaky Birds",
+    year: "2025",
+    blurb: "A 3D twist on Flappy Bird with dynamic cameras and ambush mechanics.",
     description:
-      "A Dark Tech studio project at HvA HBO-ICT, made for the GenAI Exposed exhibition, not a game, but an installation that confronts people with the hidden water cost of every AI prompt. I'm the front-end developer (HTML, CSS, JavaScript). Images, in order: an early concept render, the first cardboard prototype shown at the Kennisparade, and the current build with all parts in place (water hookup still to come).",
-    tags: ["Team Project", "Front-end", "Installation", "In Development"],
+      "A Unity 3D reinterpretation of Flappy Bird featuring dynamic camera switching, adaptive pipe generation, enemy ambush mechanics and player shooting. Includes high score tracking for competitive play.",
+    tags: ["Unity", "C#", "3D"],
     images: [
-      { src: "/images/FlushTheAI-concept.png", alt: "Flush the AI , early concept render" },
-      {
-        src: "/images/FlushTheAI-prototype.png",
-        alt: "Flush the AI , first prototype at the Kennisparade",
-      },
-      {
-        src: "/images/FlushTheAI-build.png",
-        alt: "Flush the AI , current build, not yet hooked up to water",
-      },
+      { src: "/images/SneakyBirds1.png", alt: "Sneaky Birds 1" },
+      { src: "/images/SneakyBirds2.png", alt: "Sneaky Birds 2" },
+      { src: "/images/SneakyBirds3.png", alt: "Sneaky Birds 3" },
+      { src: "/images/SneakyBirds4.png", alt: "Sneaky Birds 4" },
     ],
-    video: {
-      src: "/images/FlushTheAI-demo.mp4",
-      poster: "/images/FlushTheAI-build.png",
-    },
+    links: [
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/sneaky-birds", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/sneaky-birds" },
+    ],
+  },
+  {
+    slug: "dizzyblocks",
+    title: "DizzyBlocks",
+    year: "2025",
+    blurb:
+      "Online multiplayer puzzle game blending Tetris, BlockBlast and Balatro with gravity rotation.",
+    description:
+      "An innovative online multiplayer puzzle game with grid-rotation gravity inspired by Puyo Puyo. Built with MonoGame and deployed on HBO-ICT cloud infrastructure with a MySQL backend powering online play.",
+    tags: ["MonoGame", "C#", "MySQL", "Multiplayer", "Cloud"],
+    images: [
+      { src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
+      { src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
+      { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
+    ],
+    video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
+    links: [
+      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
+      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
+    ],
+  },
+  {
+    slug: "blastphemy",
+    title: "Blastphemy",
+    year: "2025",
+    blurb: "Bullet hell where evasion charges your explosive comeback. Built in MonoGame.",
+    description:
+      "A fast bullet hell / heaven game built with MonoGame. The signature Blastphemy bar charges with consecutive successful hits and triggers explosive attacks, turning evasion into offense across challenging boss battles.",
+    tags: ["MonoGame", "C#", "Bullet Hell"],
+    images: [
+      { src: "/images/Blastphemy1.png", alt: "Blastphemy 1" },
+      { src: "/images/Blastphemy2.png", alt: "Blastphemy 2" },
+      { src: "/images/Blastphemy3.png", alt: "Blastphemy 3" },
+      { src: "/images/Blastphemy4.png", alt: "Blastphemy 4" },
+    ],
     links: [
       {
-        label: "GitLab (HvA)",
-        href: "https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2025-2026-semester-2/siixooboocaa35",
+        label: "Play on Itch.io",
+        href: "https://ohabibo.itch.io/project-blastphemy",
         primary: true,
       },
+      { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
+    ],
+  },
+  {
+    slug: "project-firestrike",
+    title: "Project Firestrike",
+    year: "2024 – 2025",
+    blurb: "A modern reimagining of Contra in p5.js with platforming, AI and bosses.",
+    description:
+      "Modern reimagining of the classic NES Contra built with p5.js. Crouch-aiming, power-up switching, drop-down platforms, soldier and turret AI, boss fights and persistent progression backed by MySQL.",
+    tags: ["p5.js", "JavaScript", "MySQL", "Platformer"],
+    images: [
+      { src: "/images/PFirestrike1.png", alt: "Project Firestrike 1" },
+      { src: "/images/PFirestrike2.png", alt: "Project Firestrike 2" },
+      { src: "/images/PFirestrike3.png", alt: "Project Firestrike 3" },
+    ],
+    links: [
+      {
+        label: "Play Demo",
+        href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR",
+        primary: true,
+      },
+      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
+    ],
+  },
+  {
+    slug: "alien-abductors",
+    title: "Alien Abductors",
+    year: "2024",
+    blurb: "A classic arcade Space Invaders reborn in p5.js , my first-year HvA project.",
+    description:
+      "An arcade-style Space Invaders built with p5.js. Player movement, enemy waves, collision, scoring and progressive difficulty , developed as part of my first-year coursework at the Amsterdam University of Applied Sciences.",
+    tags: ["p5.js", "JavaScript", "Arcade"],
+    images: [{ src: "/images/AlienAbductorsPreview.png", alt: "Alien Abductors" }],
+    links: [
+      {
+        label: "Play Demo",
+        href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy",
+        primary: true,
+      },
+      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
     ],
   },
 ];
