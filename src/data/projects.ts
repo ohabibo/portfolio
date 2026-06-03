@@ -1,4 +1,11 @@
 import flushTheAIInstallation from "@/assets/FlushTheAI-installation.mp4.asset.json";
+import flushTheAIVideo3 from "@/assets/FlushTheAI-video-3.mp4.asset.json";
+import flushTheAIImage11 from "@/assets/FlushTheAI-image-11.png.asset.json";
+import flushTheAIImage7 from "@/assets/FlushTheAI-image-7.png.asset.json";
+
+export type MediaItem =
+  | { type: "image"; src: string; alt?: string }
+  | { type: "video"; src: string; poster?: string };
 
 export type Project = {
   slug: string;
@@ -9,6 +16,7 @@ export type Project = {
   tags: string[];
   images: { src: string; alt: string }[];
   video?: { src: string; poster?: string };
+  media?: MediaItem[];
   externalVideo?: string;
   links: { label: string; href: string; primary?: boolean }[];
 };
@@ -37,6 +45,12 @@ export const projects: Project[] = [
       src: flushTheAIInstallation.url,
       poster: "/images/FlushTheAI-build.png",
     },
+    media: [
+      { type: "video", src: flushTheAIInstallation.url, poster: "/images/FlushTheAI-build.png" },
+      { type: "image", src: flushTheAIImage11.url, alt: "Flush the AI , cardboard prototype detail" },
+      { type: "image", src: flushTheAIImage7.url, alt: "Flush the AI , concept render of the full installation" },
+      { type: "video", src: flushTheAIVideo3.url, poster: "/images/FlushTheAI-build.png" },
+    ],
     links: [
       {
         label: "GitLab (HvA)",
