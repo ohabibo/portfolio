@@ -178,10 +178,10 @@ function Lightbox({
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const slides: Slide[] = [
-    ...project.images.map((i) => ({ type: "image" as const, src: i.src, alt: i.alt })),
     ...(project.video
       ? [{ type: "video" as const, src: project.video.src, poster: project.video.poster }]
       : []),
+    ...project.images.map((i) => ({ type: "image" as const, src: i.src, alt: i.alt })),
   ];
 
   const [current, setCurrent] = useState(0);
