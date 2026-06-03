@@ -118,6 +118,12 @@ export const projects: Project[] = [
       { src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
     ],
     video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
+    media: [
+      { type: "image", src: "/images/DizzyBlocks.png", alt: "DizzyBlocks 1" },
+      { type: "image", src: "/images/DizzyBlocks1.png", alt: "DizzyBlocks 2" },
+      { type: "image", src: "/images/DizzyBlocks2.png", alt: "DizzyBlocks 3" },
+      { type: "video", src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
+    ],
     links: [
       { label: "Download from Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
       { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
