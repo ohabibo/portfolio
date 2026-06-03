@@ -177,12 +177,18 @@ function Lightbox({
 }
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const slides: Slide[] = [
-    ...(project.video
-      ? [{ type: "video" as const, src: project.video.src, poster: project.video.poster }]
-      : []),
-    ...project.images.map((i) => ({ type: "image" as const, src: i.src, alt: i.alt })),
-  ];
+  const slides: Slide[] = project.media
+    ? project.media.map((m) =>
+        m.type === "video"
+          ? { type: "video" as const, src: m.src, poster: m.poster }
+          : { type: "image" as const, src: m.src, alt: m.alt },
+      )
+    : [
+        ...(project.video
+          ? [{ type: "video" as const, src: project.video.src, poster: project.video.poster }]
+          : []),
+        ...project.images.map((i) => ({ type: "image" as const, src: i.src, alt: i.alt })),
+      ];
 
   const [current, setCurrent] = useState(0);
   const [lightbox, setLightbox] = useState(false);
