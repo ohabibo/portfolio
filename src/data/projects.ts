@@ -105,7 +105,7 @@ export const projects: Project[] = [
     ],
     video: { src: "/images/DizzyBlocks3.mp4", poster: "/images/DizzyBlocks2.png" },
     links: [
-      { label: "Play on Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
+      { label: "Download from Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
       { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
     ],
   },
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "Play on Itch.io",
+        label: "Download from Itch.io",
         href: "https://ohabibo.itch.io/project-blastphemy",
         primary: true,
       },
