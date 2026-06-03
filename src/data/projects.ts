@@ -46,9 +46,9 @@ export const projects: Project[] = [
       poster: "/images/FlushTheAI-build.png",
     },
     media: [
-      { type: "video", src: flushTheAIInstallation.url, poster: "/images/FlushTheAI-build.png" },
-      { type: "image", src: flushTheAIImage11.url, alt: "Flush the AI , cardboard prototype detail" },
       { type: "image", src: flushTheAIImage7.url, alt: "Flush the AI , concept render of the full installation" },
+      { type: "image", src: flushTheAIImage11.url, alt: "Flush the AI , cardboard prototype detail" },
+      { type: "video", src: flushTheAIInstallation.url, poster: "/images/FlushTheAI-build.png" },
       { type: "video", src: flushTheAIVideo3.url, poster: "/images/FlushTheAI-build.png" },
     ],
     links: [
