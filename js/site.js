@@ -97,7 +97,7 @@
       el("div", { class: "container site-footer-inner" }, [
         el("div", null, [
           el("p", { class: "footer-name", text: "Omar Habib" }),
-          el("p", { class: "footer-sub", text: "Game Developer · Amsterdam" }),
+          el("p", { class: "footer-sub", text: "Software engineer · creative technologist" }),
         ]),
         el("div", { class: "footer-links" }, [
           ...SOCIAL_LINKS.map((l) => el("a", linkAttrs(l.href), l.label)),
@@ -172,7 +172,7 @@
     ]);
 
     if (window.SmokeRibbons) {
-      window.SmokeRibbons.mount(ribbons, { ribbons: 70, center: 0.5, amplitude: 0.75, speed: 0.8, fps: 24 });
+      window.SmokeRibbons.mount(ribbons, { ribbons: 70, center: 0.5, amplitude: 0.75, speed: 0.8 });
     }
 
     if (image) {
@@ -210,6 +210,15 @@
     });
   }
 
+  /* Stops a looping CSS animation while it is off screen */
+  function pauseOffscreen(selector) {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("is-paused", !e.isIntersecting));
+    });
+    document.querySelectorAll(selector).forEach((node) => io.observe(node));
+  }
+
   /* ---------- Boot ---------- */
 
   window.Site = { el, isExternal, linkAttrs, observeReveal, watchImage, titleCard, initGlow };
@@ -220,4 +229,5 @@
   document.documentElement.classList.add("reveal-ready");
   observeReveal();
   initGlow();
+  pauseOffscreen(".ticker");
 })();

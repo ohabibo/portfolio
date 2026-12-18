@@ -9,10 +9,11 @@
   Built to stay smooth on every device:
   - drawing happens in a Web Worker (OffscreenCanvas) when the browser supports it,
     so scrolling and clicks never wait for the animation
-  - it draws at a capped resolution and at most 30 frames per second
-  - it measures itself and draws fewer ribbons on slower devices; if a device is
-    still too slow it keeps one still frame
-  - it pauses when it is off screen or the tab is hidden
+  - it draws at a capped resolution, up to 60 frames per second on computers and
+    30 on phones, with evenly spaced frames (also on 120 and 144 Hz screens)
+  - it measures itself and draws fewer ribbons on slower devices, then drops to
+    30 frames per second; if a device is still too slow it keeps one still frame
+  - it pauses while you scroll, when it is off screen or when the tab is hidden
 
   Usage: <canvas data-smoke></canvas>, or SmokeRibbons.mount(canvas, options).
   Options (also as data attributes): ribbons, speed, center, centerMobile,
@@ -47,7 +48,7 @@
   }
 
   function createRenderer(canvas, opt) {
-    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+    const ctx = canvas.getContext("2d", { alpha: true });
     const s = {
       width: 1,
       height: 1,
@@ -58,6 +59,7 @@
       pointer: { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, strength: 0, target: 0 },
       samples: [],
       level: 0,
+      fps: opt.fps,
       tooSlow: false,
     };
 
@@ -154,6 +156,8 @@
       } else if (s.level < 3) {
         s.level += 1;
         resize(s.width, s.height, 1);
+      } else if (s.fps > 30) {
+        s.fps = 30;
       } else {
         s.tooSlow = true;
       }
@@ -173,7 +177,7 @@
       center: Number(o.center ?? 0.55),
       centerMobile: Number(o.centerMobile ?? o.center ?? 0.55),
       amplitude: Number(o.amplitude ?? 1),
-      fps: Math.min(60, Number(o.fps ?? 30)),
+      fps: Math.min(60, Number(o.fps ?? (small ? 30 : 60))),
       pixelBudget: Number(o.pixelBudget ?? (small ? 320000 : 900000)),
       frameBudget: Number(o.frameBudget ?? 9), // ms per frame before it starts to simplify
       reduceMotion: Boolean(o.reduceMotion),
@@ -187,13 +191,14 @@
     let last = 0;
     let start = 0;
     let frame = null;
-    const interval = 1000 / opt.fps;
 
     function tick(now) {
       frame = null;
       if (!running) return;
       if (!start) start = now;
-      if (visible && now - last >= interval - 2) {
+      // 85% of the interval: on a 60, 120 or 144 Hz screen every drawn frame is
+      // the same number of refreshes apart, so the motion stays even.
+      if (visible && now - last >= (1000 / renderer.state.fps) * 0.85) {
         last = now;
         const t0 = performance.now();
         renderer.draw(((now - start) / 1000) * opt.speed);
@@ -216,8 +221,12 @@
       schedule();
     }
 
+    let pausedAt = 0;
     return {
       setVisible(v) {
+        if (v === visible) return;
+        if (!v) pausedAt = performance.now();
+        else if (pausedAt && start) start += performance.now() - pausedAt; // carry on where it stopped
         visible = v;
         if (v) schedule();
       },
@@ -304,7 +313,15 @@
       const r = canvas.getBoundingClientRect();
       return { width: r.width, height: r.height, dpr: window.devicePixelRatio || 1 };
     };
-    const updateVisible = () => send && send({ type: "visible", visible: onScreen && !document.hidden });
+    let scrolling = false;
+    let lastSent = null;
+    const updateVisible = () => {
+      if (!send) return;
+      const visible = onScreen && !document.hidden && !scrolling;
+      if (visible === lastSent) return;
+      lastSent = visible;
+      send({ type: "visible", visible });
+    };
 
     function start() {
       const { width, height, dpr } = size();
@@ -363,6 +380,25 @@
       ).observe(canvas);
     }
     document.addEventListener("visibilitychange", updateVisible);
+
+    // Hold the picture still while the page scrolls, so scrolling gets the whole frame
+    let scrollTimer = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!onScreen) return;
+        if (!scrolling) {
+          scrolling = true;
+          updateVisible();
+        }
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          scrolling = false;
+          updateVisible();
+        }, 150);
+      },
+      { passive: true }
+    );
 
     // Follow the pointer over the parent element (mouse or trackpad only)
     const host = canvas.parentElement;

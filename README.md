@@ -25,7 +25,7 @@ js/vendor/            Markdown-lezer voor de devlogs (marked, MIT-licentie)
 
 devlog/sprint-1.md … sprint-3.md   ← de tekst van je devlogs (uit de GitLab-wiki)
 devlog/sprint-4/      ← Devlog 4.0 met eigen foto's, video's en audio
-devlog/uploads/       ← foto's en video's van de devlog (uit de wiki-repo, zie stap 2)
+devlog/uploads/       ← foto's en video's van devlog 1.0 – 3.0 (zie stap 2)
 images/               ← je afbeeldingen, cv en video's (zie stap 1)
 cv-source/            ← de bron van je cv-PDF (zie "CV aanpassen")
 ```
@@ -39,21 +39,20 @@ Maak hem eerst klein met bijvoorbeeld squoosh.app (WebP, kwaliteit ±80, max 140
 
 Zolang een afbeelding ontbreekt, toont de site een nette placeholder in plaats van een kapot plaatje.
 
-## 2. ANIMA-devlog: foto's en video's ophalen
+## 2. ANIMA-devlog: foto's en video's
 
-Devlog 1.0 t/m 3.0 staan al in `devlog/sprint-1.md` t/m `sprint-3.md`, precies zoals in de wiki.
-Alleen de bijlagen (foto's, video's en pdf's) ontbreken nog. GitLab bewaart die in de wiki-repo,
-in de map `uploads`. Haal ze zo op:
+Devlog 1.0 t/m 3.0 staan in `devlog/sprint-1.md` t/m `sprint-3.md`, zoals in de wiki. De foto's en
+video's staan in `devlog/uploads/<code>/<naam>`, met dezelfde namen als in de wiki, zodat alle links
+werken. Ze komen uit je mappen DevLog 1.0 t/m 3.0 (voor sprint 2 de kleine versies uit "Wiki upload klein").
 
-```bash
-git clone https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2026-2027-semester-1/dt-project-2-anima.wiki.git
-```
+Omdat de site openbaar is en de wiki niet, is er bij een paar bestanden iets anders gedaan:
 
-(Of kopieer de clone-link via de knop **Clone repository** op de wiki-pagina.)
-
-Kopieer daarna de map `uploads` uit die wiki-repo naar de map `devlog` van deze site,
-zodat je `devlog/uploads/…` krijgt. Klaar: alle links in de devlog werken dan vanzelf,
-ook de foto's op de ANIMA-projectkaart. Zolang de map ontbreekt, staat er een melding op de plek van elke foto.
+- **Society 5.0 test 1 en 2**: de gezichten van de testers en bezoekers zijn vervaagd.
+- **Gebruikerstesten pagina 1**: de naam van de tester is afgedekt.
+- **Gebruikerstesten sprint 2.pdf** en **Field testing 102.pdf** staan niet online: daar staan namen
+  en reacties van testers in. In de devlog staat op die plek een korte zin.
+- **De video van Devlog 1.0** staat niet online, omdat jij er zelf in beeld bent. In `sprint-1.md`
+  staat in een onzichtbaar blok hoe je hem terugzet.
 
 Let op: GitHub weigert bestanden groter dan 100 MB. Is een video groter, verklein hem dan eerst.
 
@@ -129,20 +128,23 @@ Vergeet niet de oude lovable.app-link op je cv, LinkedIn en itch.io te vervangen
 De site is gebouwd om op elk apparaat soepel te blijven:
 
 - De smoke-visual tekent in een **Web Worker** (OffscreenCanvas), dus scrollen en klikken hoeven
-  nooit op de animatie te wachten. Hij tekent op maximaal 30 beelden per seconde en op beperkte resolutie,
-  meet zichzelf en tekent minder linten op tragere apparaten. Op een heel traag apparaat blijft er één stilstaand beeld staan.
-  Buiten beeld of in een andere tab staat hij stil.
+  nooit op de animatie te wachten. Op een computer tekent hij tot 60 beelden per seconde, op een
+  telefoon 30, altijd met gelijke tussenpozen (ook op 120 en 144 Hz-schermen). Tijdens het scrollen
+  staat hij even stil, en buiten beeld of in een andere tab ook. Op tragere apparaten tekent hij
+  minder linten en minder pixels; op een heel traag apparaat blijft er één stilstaand beeld staan.
+- Geen dure effecten: geen live blur achter het menu of de lightbox en geen filmkorrel over de pagina.
+  Het menu schuift bij het scrollen met een transform, zodat de pagina niet opnieuw opgebouwd hoeft te worden.
 - In de carrousels laadt alleen de foto die je ziet; de volgende laadt pas als je over de kaart gaat of verder klikt.
-  Video's laden pas als ze bijna in beeld zijn.
-- Dure effecten (blur achter het menu, filmkorrel) staan alleen aan op computers met een muis.
+  Video's laden pas als ze bijna in beeld zijn. De skills-ticker staat stil als hij niet in beeld is.
 
-Gemeten in Chrome op een gesimuleerde trage telefoon (4× langzamere processor): scrollen op de homepage
-ging van gemiddeld 55 ms per beeld naar 17 ms (60 beelden per seconde), en de homepage laadt 0,6 MB in plaats van 25 MB.
+Gemeten in Chrome (zonder grafische kaart, dus alles op de processor) op de homepage, op een groot scherm:
+stilstaan kost 30% minder rekenwerk en scrollen 34% minder, en er zijn geen haperende beelden (boven 50 ms)
+meer bij het scrollen.
 
 ## CV aanpassen
 
-De PDF `images/Omar-Habib-CV.pdf` komt uit `cv-source/cv.html` (één A4, dezelfde kleuren en lettertypes als de site).
-Zo maak je een nieuwe:
+De PDF `images/Omar-Habib-CV.pdf` komt uit `cv-source/cv.html`: één A4 in een rustige, klassieke
+stijl (Lato, donkerblauw, met je foto). Zo maak je een nieuwe:
 
 1. Start een lokale server in deze map (zie stap 3) en open `http://localhost:8000/cv-source/cv.html` in Chrome.
 2. Pas de tekst aan in `cv-source/cv.html` en ververs de pagina.
@@ -150,6 +152,7 @@ Zo maak je een nieuwe:
 4. Sla hem op als `images/Omar-Habib-CV.pdf` en push. De knoppen op de site wijzen al naar die naam.
 
 Past het niet meer op één pagina? Haal dan tekst weg in plaats van de letters kleiner te maken.
+Je foto staat alleen in de cv, niet op de site.
 
 ## Projecten aanpassen
 
@@ -167,9 +170,11 @@ Kopieer een blok, pas het aan en zet het op de plek waar het op de site moet kom
 - Nieuw: ANIMA-pagina met devlog 1.0 t/m 4.0, een "Now working on"-blok op Home en een ANIMA-projectkaart.
 - Projecten staan nu op volgorde van nieuw naar oud, zoals in je laatste Lovable-versie.
 - Simpelere teksten op alle pagina's.
-- De foto met de bucket hat (`Omar1.jpg`) is weg. De foto van onderaan (`Omar3.jpg`) staat nu bovenaan.
+- Er staan geen foto's van jou meer op de site (alleen nog in je cv). De preview bij een gedeelde link
+  is nu `images/og-image.jpg`: je naam op de smoke-visual.
+- Je staat erop als software engineer en creative technologist.
 - "Second-year" is "Third-year" geworden (About en CV). Arduino staat erbij bij je skills.
-- Nieuwe cv (`images/Omar-Habib-CV.pdf`) in de stijl van de site, met je projecten erop. De cv-pagina is daaraan gelijkgetrokken.
+- Nieuwe cv (`images/Omar-Habib-CV.pdf`): algemeen zoals je vorige, in een klassieke stijl. De cv-pagina is daaraan gelijkgetrokken.
 - Leestekens gerepareerd: in Lovable stond op veel plekken " , " waar eerst een streepje stond
   (bijv. "Omar Habib , Game Developer"). Dat is nu gewone interpunctie.
-- `Omar1.jpg`, `Omar2.jpg`, `FlushTheAI1.jpg` en `ProjectAM5.mp4` worden niet gebruikt.
+- `FlushTheAI1.jpg` en `ProjectAM5.mp4` worden niet gebruikt.

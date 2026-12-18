@@ -114,11 +114,11 @@ Op Society 5.0 hebben we ANIMA laten zien. En hebben we testen afgenomen.
 
 _Testen op Society 5.0._
 
-Op 4 november hebben we daar vier guerrillatests gedaan. Per test staan de observaties, een foto en het ingevulde feedbackformulier in onze [gebruikerstesten van sprint 2](https://docs.google.com/document/d/1LV0aednEm7myJ-Do-rsdT7jAnBMLNxOwIOimhMkVeAc/edit?tab=t.trjasrwvrnn0), en aan het eind staat de uitkomst van het online feedbackformulier. Hetzelfde document staat hieronder ook als pdf.
+Op 4 november hebben we daar vier guerrillatests gedaan. Per test staan de observaties, een foto en het ingevulde feedbackformulier in onze [gebruikerstesten van sprint 2](https://docs.google.com/document/d/1LV0aednEm7myJ-Do-rsdT7jAnBMLNxOwIOimhMkVeAc/edit?tab=t.trjasrwvrnn0), en aan het eind staat de uitkomst van het online feedbackformulier.
 
 ![Pagina 1: het verslag van guerrillatest 1, met de datum, de tijd en de observaties](uploads/d28f6ca16bb1d1f4b741ebe36ae30417/Gebruikerstesten_pagina_1.jpg){width="32%"} ![Pagina 4: het ingevulde papieren feedbackformulier van test 1](uploads/36ad588c38b607884e028bd93800bf6e/Gebruikerstesten_pagina_4.jpg){width="32%"} ![Pagina 16: de uitkomst van het online feedbackformulier, met cirkeldiagrammen van de vier antwoorden](uploads/25bbb7b778b4ef875e362dfd55d189c8/Gebruikerstesten_pagina_16.jpg){width="32%"}
 
-[_het verslag van de testen_](uploads/cc41c77a67e36f434d08fd1dca4e0f00/Gebruikerstesten_sprint_2.pdf#page=1)_, [het feedbackformulier](uploads/cc41c77a67e36f434d08fd1dca4e0f00/Gebruikerstesten_sprint_2.pdf#page=4) en [de uitkomst van het online formulier](uploads/cc41c77a67e36f434d08fd1dca4e0f00/Gebruikerstesten_sprint_2.pdf#page=16). [Open de hele pdf](uploads/cc41c77a67e36f434d08fd1dca4e0f00/Gebruikerstesten_sprint_2.pdf)._
+_Uit het verslag: guerrillatest 1, het ingevulde feedbackformulier en de uitkomst van het online formulier. Namen en gezichten van testers zijn onherkenbaar gemaakt._
 
 ## Problemen en hoe ik ze oploste
 

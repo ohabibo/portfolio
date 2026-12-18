@@ -146,19 +146,12 @@ p { text-wrap: pretty; }
   color: transparent;
 }
 
-/* Glass look. The expensive blur is only used on the fixed menu, and only on
-   devices with a mouse; elsewhere a darker, solid background looks the same. */
+/* Glass look without a live blur: a dark gradient looks the same and costs
+   nothing extra while the page scrolls or the smoke moves behind it. */
 .glass {
   background: linear-gradient(180deg, oklch(0.2 0.01 240 / 70%), oklch(0.08 0.01 240 / 85%));
   border: 1px solid oklch(1 0 0 / 8%);
   box-shadow: var(--shadow-gloss);
-}
-@media (hover: hover) and (min-width: 768px) {
-  .nav.glass {
-    background: linear-gradient(180deg, oklch(1 0 0 / 6%), oklch(0.08 0.01 240 / 65%));
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
-  }
 }
 
 .bg-grid {
@@ -224,9 +217,10 @@ p { text-wrap: pretty; }
   top: 0;
   z-index: 50;
   padding-block: 1rem;
-  transition: padding .5s var(--ease);
 }
-.site-header.is-scrolled { padding-block: 0.5rem; }
+/* Moves up a little once you scroll: a transform, so the page never has to re-layout */
+.site-header-inner { transition: transform .4s var(--ease); }
+.site-header.is-scrolled .site-header-inner { transform: translateY(-0.5rem); }
 /* Static fade behind the header once the page scrolls, so text never runs
    under the brand. No blur: a plain gradient costs nothing to composite. */
 .site-header::before {
@@ -248,9 +242,8 @@ p { text-wrap: pretty; }
   gap: 0.25rem;
   border-radius: 999px;
   padding: 0.25rem 0.5rem;
-  transition: box-shadow .5s var(--ease);
+  box-shadow: var(--shadow-gloss), var(--shadow-elev);
 }
-.site-header.is-scrolled .nav { box-shadow: var(--shadow-gloss), var(--shadow-elev); }
 
 .nav-link {
   position: relative;
@@ -379,53 +372,38 @@ p { text-wrap: pretty; }
 .hero-social { margin-top: 3rem; display: flex; align-items: center; gap: 1.5rem; font-size: 0.75rem; color: var(--muted-foreground); }
 .hero-social a:hover { color: var(--foreground); }
 
-.portrait { position: relative; width: 100%; max-width: 24rem; margin-inline: auto; aspect-ratio: 4 / 5; }
-.portrait-glow {
-  position: absolute;
-  inset: -0.75rem;
-  border-radius: 1.5rem;
-  background: var(--gradient-ember);
-  opacity: 0.3;
-  filter: blur(40px);
-}
-.portrait-frame {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  border: 1px solid var(--border-soft);
-  background: var(--surface);
-  box-shadow: var(--shadow-elev);
-  animation: float 6s ease-in-out infinite;
-  will-change: transform;
-}
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
-.portrait-veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, oklch(0.04 0 0 / 80%), transparent 50%);
-}
-.portrait-meta {
-  position: absolute;
-  inset-inline: 1rem;
-  bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: oklch(0.98 0.005 240 / 80%);
-}
-
 @media (min-width: 640px) {
   .hero-title { font-size: 3.75rem; }
   .hero-lead { font-size: 1.125rem; }
 }
 @media (min-width: 768px) {
-  .hero-inner { grid-template-columns: 1.2fr 1fr; align-items: center; padding-top: 6rem; }
+  .hero-inner { min-height: min(86vh, 52rem); align-content: center; padding-top: 7rem; padding-bottom: 7rem; }
+  .hero-copy { max-width: 46rem; }
   .hero-title { font-size: 4.5rem; }
 }
+@media (max-width: 767px) {
+  .hero-inner { padding-bottom: 9rem; }
+}
+@media (max-width: 400px) {
+  .hero-title { font-size: 2.6rem; }
+}
+
+/* Names the moving visual: it's my SmokeVisualCoding project */
+.hero-caption {
+  position: absolute;
+  right: max(1rem, calc((100% - 72rem) / 2 + 1rem));
+  bottom: 1.75rem;
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+@media (min-width: 900px) { .hero-caption { display: inline-flex; } }
 
 /* Missing images (e.g. before the images folder is copied over) */
 .img-missing {
@@ -1016,8 +994,6 @@ p { text-wrap: pretty; }
   place-items: center;
   padding: 4.5rem 1rem;
   background: oklch(0.04 0 0 / 95%);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
   animation: enter-fade .2s ease both;
 }
 .lightbox[hidden] { display: none; }
@@ -1065,19 +1041,6 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    Game-UI layer: grain, HUD brackets, ticker, bento, achievements, glow
    ========================================================================== */
-
-/* Film grain over the whole page (skipped on phones and tablets to save work) */
-@media (hover: hover) and (min-width: 1024px) {
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-}
 
 /* Brand in the header */
 .site-header-inner { justify-content: space-between; align-items: center; }
@@ -1130,6 +1093,7 @@ body::after {
 /* Skills ticker */
 .ticker { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker-track { display: flex; width: max-content; animation: ticker 40s linear infinite; will-change: transform; }
+.ticker.is-paused .ticker-track { animation-play-state: paused; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
 .ticker .skills-list { flex-wrap: nowrap; justify-content: flex-start; padding-inline: 1rem; gap: 2.5rem; }
 .ticker .skills-list li { white-space: nowrap; }
@@ -1242,7 +1206,6 @@ body::after {
 .not-found .btn { margin-top: 1.5rem; }
 
 /* ---------- Motion ---------- */
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes enter-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes enter-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes enter-scale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }

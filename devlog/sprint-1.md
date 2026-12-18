@@ -5,7 +5,14 @@
   Dit blok is onzichtbaar op de site.
 -->
 
-![devlog_1.0_anima_omar__sorry_ik_ben_kapot_](uploads/a8554823bf39ae3926b0e47860136920/devlog_1.0_anima_omar__sorry_ik_ben_kapot_.mp4){width="900" height="507"}
+<!--
+  De video van deze devlog staat niet op de site, omdat Omar er zelf in beeld is.
+  Terugzetten: kopieer de video naar devlog/uploads/a8554823bf39ae3926b0e47860136920/
+  en zet deze regel terug op de plek van de tekst hieronder:
+  ![devlog_1.0_anima_omar__sorry_ik_ben_kapot_](uploads/a8554823bf39ae3926b0e47860136920/devlog_1.0_anima_omar__sorry_ik_ben_kapot_.mp4){width="900" height="507"}
+-->
+*De video bij deze devlog staat op de HvA-wiki.*
+
 ###### Individuele reflectie
 
 Sprint 1 voor de meeste projecten is altijd nog even wennen aan de eisen die je krijgt voorgesteld, dus het was nog even uitvogelen naar een vast idee en even verwachten van wat wij allemaal nodig hebben qua materiaal.
