@@ -160,21 +160,20 @@
   /* ---------- Title card (used for projects without screenshots, e.g. ANIMA) ---------- */
 
   function titleCard({ word, top = [], bottom = [], image = "" }) {
-    const streak = (cls, vars, delay) =>
-      el("span", { class: `smoke-streak ${cls}`, style: `${vars}; animation-delay:${delay}` });
+    // Smoke ribbons behind the title (js/smoke.js); without that script the grid stays on its own
+    const ribbons = el("canvas", { class: "smoke-canvas", "aria-hidden": "true" });
 
     const card = el("div", { class: "title-card" }, [
       el("div", { class: "bg-grid", "aria-hidden": "true" }),
-      el("div", { class: "smoke", "aria-hidden": "true" }, [
-        streak("smoke-a", "--x:-8%; --y:18%; --w:60%; --h:70%; --c:oklch(0.80 0.18 220 / 80%)", "0s"),
-        streak("smoke-b", "--x:32%; --y:32%; --w:45%; --h:60%; --c:oklch(0.45 0.22 255 / 85%)", "-4s"),
-        streak("smoke-c", "--x:56%; --y:12%; --w:50%; --h:70%; --c:oklch(0.58 0.24 25 / 75%)", "-8s"),
-        streak("smoke-a", "--x:70%; --y:45%; --w:40%; --h:50%; --c:oklch(0.78 0.20 75 / 55%)", "-11s"),
-      ]),
+      ribbons,
       top.length ? el("div", { class: "title-card-meta top" }, top.map((t) => el("span", { text: t }))) : null,
       el("span", { class: "title-card-word", text: word }),
       bottom.length ? el("div", { class: "title-card-meta bottom" }, bottom.map((t) => el("span", { text: t }))) : null,
     ]);
+
+    if (window.SmokeRibbons) {
+      window.SmokeRibbons.mount(ribbons, { ribbons: 120, center: 0.5, amplitude: 0.75, speed: 0.8 });
+    }
 
     if (image) {
       const img = el("img", { class: "title-card-image", src: image, alt: "", loading: "lazy" });

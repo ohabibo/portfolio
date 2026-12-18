@@ -62,10 +62,11 @@ const ANIMA = {
       id: "sprint-4",
       version: "4.0",
       title: "Sprint 4",
-      topic: "",
+      topic: "Our own voices, offline speech and a rap battle",
       dates: "",
       status: "in-progress",
-      file: "devlog/sprint-4.md",
+      // Sprint 4 has its own folder: the text plus its Images/, Videos/ and Audio/
+      file: "devlog/sprint-4/devlog-4.0.md",
     },
   ],
 };

@@ -3,16 +3,14 @@
   Each sprint is a Markdown file in /devlog (see js/data/anima.js).
   The Markdown is copied straight from the GitLab wiki, so this file also
   understands GitLab extras: {width=… height=…} after images, videos written
-  as images, :emoji: codes, and "uploads/…" links (served from devlog/uploads/).
+  as images and :emoji: codes. Relative links (like "uploads/…" or
+  "Images/…") point to files next to the Markdown file, just like on GitLab.
 */
 (function () {
   "use strict";
 
   if (typeof ANIMA === "undefined") return;
   const { el, isExternal, observeReveal, titleCard } = window.Site;
-
-  // Wiki attachments ("uploads/<hash>/<file>") live in devlog/uploads/ on this site.
-  const UPLOADS_BASE = "devlog/";
 
   const STATUS = {
     done: { label: "Done", cls: "status-done" },
@@ -33,9 +31,14 @@
   const escapeHtml = (text) =>
     String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  function resolveUrl(href) {
-    if (/^\/?uploads\//.test(href)) return UPLOADS_BASE + href.replace(/^\//, "");
-    return href;
+  /** Folder of a sprint file, e.g. "devlog/sprint-4/devlog-4.0.md" → "devlog/sprint-4/". */
+  const folderOf = (file) => file.slice(0, file.lastIndexOf("/") + 1);
+
+  /** Make a relative link point next to the Markdown file. "/uploads/…" (GitLab style) counts as relative. */
+  function resolveUrl(href, base) {
+    if (!href || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) return href; // http:, mailto:, data:, #anchor
+    if (href.startsWith("/") && !href.startsWith("/uploads/")) return href;
+    return base + href.replace(/^\.?\//, "");
   }
 
   function parseAttrs(block) {
@@ -49,7 +52,7 @@
 
   /** HTML for ![alt](src){attrs}: an <img>, or a <video>/<audio> for media files (like GitLab does). */
   function mediaHtml({ alt, href, title, attrs }) {
-    const src = escapeHtml(resolveUrl(href));
+    const src = escapeHtml(href);
     const path = href.split(/[?#]/)[0];
     const pixels = (v) => (v && /^\d+(\.\d+)?(px)?$/.test(v) ? parseFloat(v) : null);
     const percent = attrs.width && /%$/.test(attrs.width) ? parseFloat(attrs.width) : null;
@@ -114,14 +117,57 @@
     ]);
   }
 
+  /**
+   * Turn Markdown into DOM nodes. Works in an inert <template> first, so images
+   * only start loading once their links point to the right place.
+   */
+  function buildProse(markdown, base) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = renderMarkdown(markdown);
+    const content = tpl.content;
+
+    content.querySelectorAll("img").forEach((img) => {
+      img.loading = "lazy";
+      img.decoding = "async";
+    });
+    content.querySelectorAll("audio").forEach((audio) => (audio.preload = "none"));
+
+    content.querySelectorAll("[src], [href], [poster]").forEach((node) => {
+      for (const attr of ["src", "href", "poster"]) {
+        const value = node.getAttribute(attr);
+        if (value) node.setAttribute(attr, resolveUrl(value, base));
+      }
+    });
+
+    // <a href="video.mp4"><img src="still.jpg"></a> → a real video player with that still as poster
+    content.querySelectorAll("a[href]").forEach((a) => {
+      const img = a.querySelector("img");
+      if (!img || a.children.length !== 1 || !/\.(mp4|webm|mov|m4v)$/i.test(a.getAttribute("href").split(/[?#]/)[0])) return;
+      const video = document.createElement("video");
+      video.className = "md-media";
+      video.src = a.getAttribute("href");
+      video.poster = img.getAttribute("src");
+      video.controls = true;
+      video.preload = "none";
+      video.setAttribute("playsinline", "");
+      video.setAttribute("aria-label", img.alt || "Video");
+      video.dataset.alt = img.alt || "Video";
+      const width = img.getAttribute("width");
+      if (width && /%$/.test(width)) video.style.width = width;
+      a.replaceWith(video);
+    });
+
+    const body = el("div", { class: "prose", lang: "nl" });
+    body.append(content);
+    return body;
+  }
+
   /** Touches on rendered Markdown: links, emoji, captions, side-by-side media, tables. */
   function enhanceProse(root) {
-    // Links: uploads → devlog/uploads, new tab for external links and files
+    // New tab for external links and files
     root.querySelectorAll("a[href]").forEach((a) => {
       const href = a.getAttribute("href");
-      const resolved = resolveUrl(href);
-      if (resolved !== href) a.setAttribute("href", resolved);
-      if (isExternal(resolved) || /\.(pdf|zip)(#.*)?$/i.test(resolved)) {
+      if (isExternal(href) || /\.(pdf|zip|mp3|mp4)(#.*)?$/i.test(href)) {
         a.target = "_blank";
         a.rel = "noreferrer";
       }
@@ -138,12 +184,14 @@
     });
 
     // Missing media → clear placeholder
-    root.querySelectorAll("img.md-media").forEach((img) => {
+    root.querySelectorAll("img").forEach((img) => {
+      img.loading = "lazy";
+      img.decoding = "async";
       const swap = () => img.replaceWith(missingBox(img, img.alt));
-      if (img.complete && img.naturalWidth === 0) swap();
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) swap();
       else img.addEventListener("error", swap, { once: true });
     });
-    root.querySelectorAll("video.md-media").forEach((video) => {
+    root.querySelectorAll("video").forEach((video) => {
       video.addEventListener("error", () => video.replaceWith(missingBox(video, video.dataset.alt || "Video")), { once: true });
     });
 
@@ -156,7 +204,9 @@
         if (media.length > 1) {
           p.classList.add("media-row");
           media.forEach((m) => {
-            const pct = parseFloat(m.dataset.pct);
+            const declared = m.dataset.pct || (/%$/.test(m.getAttribute("width") || "") ? m.getAttribute("width") : "");
+            const pct = parseFloat(declared);
+            if (/%$/.test(m.getAttribute("width") || "")) m.removeAttribute("width");
             m.style.width = "";
             m.style.flex = `${pct || 1} 1 0`;
           });
@@ -176,6 +226,9 @@
     });
 
     root.querySelectorAll("table").forEach((table) => {
+      // GitLab tables need a header row; drop it when it's empty
+      const head = table.querySelector("thead");
+      if (head && !head.textContent.trim()) head.remove();
       const wrap = el("div", { class: "table-wrap" });
       table.replaceWith(wrap);
       wrap.append(table);
@@ -298,8 +351,7 @@
 
     let body;
     if (result.ok && result.markdown) {
-      body = el("div", { class: "prose", lang: "nl" });
-      body.innerHTML = renderMarkdown(result.markdown);
+      body = buildProse(result.markdown, folderOf(sprint.file));
       enhanceProse(body);
     } else {
       body = emptyState(sprint, result);

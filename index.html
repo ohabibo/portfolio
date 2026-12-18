@@ -20,6 +20,7 @@
   <script src="js/data/projects.js" defer></script>
   <script src="js/data/anima.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/smoke.js" defer></script>
   <script src="js/project-card.js" defer></script>
   <script src="js/pages/home.js" defer></script>
 </head>
@@ -31,15 +32,8 @@
     <section class="hero">
       <div class="bg-grid" aria-hidden="true"></div>
 
-      <!-- Smoke wave: horizontal band of cyan / blue / amber / red haze -->
-      <div class="smoke" aria-hidden="true">
-        <span class="smoke-streak smoke-a" style="--x:-10%; --y:30%; --w:55%; --h:55%; --c:oklch(0.80 0.18 220 / 95%);"></span>
-        <span class="smoke-streak smoke-b" style="--x:18%; --y:20%; --w:45%; --h:70%; --c:oklch(0.45 0.22 255 / 90%); animation-delay:-3s;"></span>
-        <span class="smoke-streak smoke-a" style="--x:38%; --y:35%; --w:40%; --h:50%; --c:oklch(0.78 0.20 75 / 85%); animation-delay:-6s;"></span>
-        <span class="smoke-streak smoke-c" style="--x:55%; --y:25%; --w:45%; --h:60%; --c:oklch(0.58 0.24 25 / 90%); animation-delay:-9s;"></span>
-        <span class="smoke-streak smoke-b" style="--x:70%; --y:40%; --w:40%; --h:45%; --c:oklch(0.55 0.22 350 / 80%); animation-delay:-12s;"></span>
-        <span class="smoke-streak smoke-a" style="--x:82%; --y:30%; --w:35%; --h:55%; --c:oklch(0.78 0.16 215 / 80%); animation-delay:-15s;"></span>
-      </div>
+      <!-- Smoke ribbons: JS version of my SmokeVisualCoding project (js/smoke.js) -->
+      <canvas class="smoke-canvas" data-smoke data-center="0.6" data-center-mobile="0.53" aria-hidden="true"></canvas>
       <div class="hero-rim" aria-hidden="true"></div>
 
       <div class="container hero-inner">

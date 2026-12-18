@@ -16,13 +16,15 @@ contact.html          Contact
 
 css/style.css         Alle styling
 js/site.js            Menu, footer en animaties (op elke pagina)
+js/smoke.js           De smoke-visual (JavaScript-versie van SmokeVisualCoding)
 js/project-card.js    Projectkaart met carrousel
 js/data/projects.js   ← alle projecten: hier pas je projecten aan
 js/data/anima.js      ← ANIMA-info en de lijst met sprints
 js/pages/*.js         Script per pagina
 js/vendor/            Markdown-lezer voor de devlogs (marked, MIT-licentie)
 
-devlog/sprint-1.md … sprint-4.md   ← de tekst van je devlogs (uit de GitLab-wiki)
+devlog/sprint-1.md … sprint-3.md   ← de tekst van je devlogs (uit de GitLab-wiki)
+devlog/sprint-4/      ← Devlog 4.0 met eigen foto's, video's en audio
 devlog/uploads/       ← foto's en video's van de devlog (uit de wiki-repo, zie stap 2)
 images/               ← je afbeeldingen, cv's en video's uit Lovable (zie stap 1)
 ```
@@ -53,11 +55,11 @@ ook de foto's op de ANIMA-projectkaart. Zolang de map ontbreekt, staat er een me
 
 Let op: GitHub weigert bestanden groter dan 100 MB. Is een video groter, verklein hem dan eerst.
 
-**Devlog 4.0 toevoegen:** schrijf hem in de wiki onder `# Sprint 4`, plak de tekst onder het
-commentaarblok in `devlog/sprint-4.md` en kopieer de map `uploads` opnieuw.
-In dat commentaarblok staat ook een opzet met de plannen uit sprint 3.
-Klaar met de sprint? Zet in `js/data/anima.js` de `status` van `sprint-4` op `"done"`
-en vul een korte `topic` in.
+**Devlog 4.0** staat in de map `devlog/sprint-4/`: de tekst in `devlog-4.0.md` (gemaakt van je
+`DevLog 4.0 Omar.md`) met de foto's, video's en audio ernaast in `Images/`, `Videos/` en `Audio/`.
+De stukken "TEKST HIER", "FOTO HIER" en "SCREENSHOT HIER" en de sectie "Overzicht van deze sprint"
+zijn weggelaten tot ze af zijn. Klaar met de sprint? Zet je eindversie in `devlog-4.0.md` (de links
+naar `Images/…` werken gewoon) en zet in `js/data/anima.js` de `status` van `sprint-4` op `"done"`.
 
 GitLab-extra's zoals `{width="48%"}` achter een afbeelding, video's als `![...](video.mp4)`
 en `:slight_smile:` werken gewoon op de site.
@@ -132,7 +134,10 @@ Kopieer een blok, pas het aan en zet het op de plek waar het op de site moet kom
 
 ## Wat er is veranderd ten opzichte van Lovable
 
-- Zelfde kleuren en rookgolf, nu zonder React, Tailwind en Supabase.
+- Zelfde kleuren, nu zonder React, Tailwind en Supabase.
+- De rookgolf bovenaan is nu jouw **SmokeVisualCoding**-visual (C# + SkiaSharp), omgezet naar
+  JavaScript in `js/smoke.js`: 180 dunne linten met additieve blending, nu bewegend, in de kleuren
+  van de site, en ze buigen een beetje mee met je muis. Ook achter de ANIMA-titelkaart.
 - Nieuwe game-UI-details, geïnspireerd op sterke game-dev-portfolio's: HUD-hoekjes, een skills-ticker,
   achievements, een bento-blok "About", cursor-glow, een lightbox voor foto's en per project je rol.
 - Nieuw: ANIMA-pagina met devlog 1.0 t/m 4.0, een "Now working on"-blok op Home en een ANIMA-projectkaart.
