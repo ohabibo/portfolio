@@ -26,7 +26,8 @@ js/vendor/            Markdown-lezer voor de devlogs (marked, MIT-licentie)
 devlog/sprint-1.md … sprint-3.md   ← de tekst van je devlogs (uit de GitLab-wiki)
 devlog/sprint-4/      ← Devlog 4.0 met eigen foto's, video's en audio
 devlog/uploads/       ← foto's en video's van de devlog (uit de wiki-repo, zie stap 2)
-images/               ← je afbeeldingen, cv's en video's uit Lovable (zie stap 1)
+images/               ← je afbeeldingen, cv en video's (zie stap 1)
+cv-source/            ← de bron van je cv-PDF (zie "CV aanpassen")
 ```
 
 ## 1. Afbeeldingen
@@ -81,13 +82,8 @@ dus bekijk de site via een lokale server:
 De site staat in de repo `ohabibo/portfolio`, op de branch **main**.
 De oude Lovable-code staat nog op de branch `deploy`.
 
-1. Ga naar github.com/ohabibo/portfolio → **Settings → Pages**.
-2. Kies bij *Source* **Deploy from a branch**, branch **main** en map **/ (root)**. Klik op **Save**.
-3. Na ongeveer een minuut staat je site op **https://ohabibo.github.io/portfolio/**.
-
-De repo is privé. GitHub Pages werkt bij een privé-repo alleen met GitHub Pro
-(gratis via het GitHub Student Developer Pack). Zegt de Pages-pagina dat je moet upgraden,
-maak de repo dan openbaar via *Settings → General → Danger Zone → Change visibility*.
+De repo is openbaar en GitHub Pages staat aan (*Settings → Pages*: branch **main**, map **/ (root)**).
+De site staat op **https://ohabibo.github.io/portfolio/**.
 
 Tip: zet **main** als standaardbranch (*Settings → General → Default branch*).
 Dan zie je op GitHub meteen de nieuwe code.
@@ -143,6 +139,18 @@ De site is gebouwd om op elk apparaat soepel te blijven:
 Gemeten in Chrome op een gesimuleerde trage telefoon (4× langzamere processor): scrollen op de homepage
 ging van gemiddeld 55 ms per beeld naar 17 ms (60 beelden per seconde), en de homepage laadt 0,6 MB in plaats van 25 MB.
 
+## CV aanpassen
+
+De PDF `images/Omar-Habib-CV.pdf` komt uit `cv-source/cv.html` (één A4, dezelfde kleuren en lettertypes als de site).
+Zo maak je een nieuwe:
+
+1. Start een lokale server in deze map (zie stap 3) en open `http://localhost:8000/cv-source/cv.html` in Chrome.
+2. Pas de tekst aan in `cv-source/cv.html` en ververs de pagina.
+3. Druk op Ctrl+P → *Opslaan als PDF*, papier **A4**, marges **Geen**, en zet **Achtergrondafbeeldingen** aan.
+4. Sla hem op als `images/Omar-Habib-CV.pdf` en push. De knoppen op de site wijzen al naar die naam.
+
+Past het niet meer op één pagina? Haal dan tekst weg in plaats van de letters kleiner te maken.
+
 ## Projecten aanpassen
 
 Alles staat in `js/data/projects.js`. Elk project is één blok. Wil je een project toevoegen?
@@ -161,6 +169,7 @@ Kopieer een blok, pas het aan en zet het op de plek waar het op de site moet kom
 - Simpelere teksten op alle pagina's.
 - De foto met de bucket hat (`Omar1.jpg`) is weg. De foto van onderaan (`Omar3.jpg`) staat nu bovenaan.
 - "Second-year" is "Third-year" geworden (About en CV). Arduino staat erbij bij je skills.
+- Nieuwe cv (`images/Omar-Habib-CV.pdf`) in de stijl van de site, met je projecten erop. De cv-pagina is daaraan gelijkgetrokken.
 - Leestekens gerepareerd: in Lovable stond op veel plekken " , " waar eerst een streepje stond
   (bijv. "Omar Habib , Game Developer"). Dat is nu gewone interpunctie.
 - `Omar1.jpg`, `Omar2.jpg`, `FlushTheAI1.jpg` en `ProjectAM5.mp4` worden niet gebruikt.
