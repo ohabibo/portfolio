@@ -144,7 +144,9 @@ Over mijn onderdelen was de feedback vooral positief. Over de stem zei een psych
 
 Er waren ook verbeterpunten. Soms kon je niet antwoorden, ook al drukte je op de knop, en het was niet altijd duidelijk wanneer de mentor klaar was met praten. Barbara vond dat meneer Bakker net zo gemeen mag worden als Nova, want hij is nu nog vrij neutraal. En ze gaf het idee om een meter op je borst of pols vast te plakken in plaats van op je vingertop, zodat hij constant meet. Die laat dan nepwaarden zien, en aan het eind kan de echte meting je juist geruststellen.
 
-*De volledige resultaten van de field test staan niet online, omdat de namen van de testers erin staan.*
+![Pagina 1: de datum, de plek, wie er waren en foto's van de test](uploads/field-testing/Field_testing_pagina_1.jpg){width="32%"} ![Pagina 2: de antwoorden van de eerste twee testers](uploads/field-testing/Field_testing_pagina_2.jpg){width="32%"} ![Pagina 3: de antwoorden van de derde tester](uploads/field-testing/Field_testing_pagina_3.jpg){width="32%"}
+
+*De resultaten van de field test, met de antwoorden van alle drie de testers. Hun namen zijn afgedekt.*
 
 ## Problemen en hoe ik ze oploste
 

@@ -50,9 +50,9 @@ Omdat de site openbaar is en de wiki niet, is er bij een paar bestanden iets and
 - **Society 5.0 test 1 en 2**: de gezichten van de testers en bezoekers zijn vervaagd.
 - **Gebruikerstesten pagina 1**: de naam van de tester is afgedekt.
 - **Gebruikerstesten sprint 2.pdf** en **Field testing 102.pdf** staan niet online: daar staan namen
-  en reacties van testers in. In de devlog staat op die plek een korte zin.
-- **De video van Devlog 1.0** staat niet online, omdat jij er zelf in beeld bent. In `sprint-1.md`
-  staat in een onzichtbaar blok hoe je hem terugzet.
+  en reacties van testers in. Van de field test staan wel de drie pagina's als foto in Devlog 3.0
+  (`devlog/uploads/field-testing/`), met de namen van de testers afgedekt.
+- **De video van Devlog 1.0** is verkleind naar 720p (11 MB).
 
 Let op: GitHub weigert bestanden groter dan 100 MB. Is een video groter, verklein hem dan eerst.
 

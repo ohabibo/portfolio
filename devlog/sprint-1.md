@@ -5,13 +5,7 @@
   Dit blok is onzichtbaar op de site.
 -->
 
-<!--
-  De video van deze devlog staat niet op de site, omdat Omar er zelf in beeld is.
-  Terugzetten: kopieer de video naar devlog/uploads/a8554823bf39ae3926b0e47860136920/
-  en zet deze regel terug op de plek van de tekst hieronder:
-  ![devlog_1.0_anima_omar__sorry_ik_ben_kapot_](uploads/a8554823bf39ae3926b0e47860136920/devlog_1.0_anima_omar__sorry_ik_ben_kapot_.mp4){width="900" height="507"}
--->
-*De video bij deze devlog staat op de HvA-wiki.*
+![devlog_1.0_anima_omar__sorry_ik_ben_kapot_](uploads/a8554823bf39ae3926b0e47860136920/devlog_1.0_anima_omar__sorry_ik_ben_kapot_.mp4){width="900" height="507"}
 
 ###### Individuele reflectie
 
