@@ -95,7 +95,7 @@ const PROJECTS = [
       { src: "images/ProjectAM8.webp", alt: "Abomination: Molluscs 4" },
       { src: "images/ProjectAM9.webp", alt: "Abomination: Molluscs 5" },
     ],
-    links: [{ label: "GitHub", href: "https://github.com/ohabibo/BossProjectAM", primary: true }],
+    links: [{ label: "Prototype on Itch.io", href: "https://ohabibo.itch.io/am-prototype", primary: true }],
   },
   {
     slug: "sneaky-birds",
@@ -112,7 +112,6 @@ const PROJECTS = [
     ],
     links: [
       { label: "Play on Itch.io", href: "https://ohabibo.itch.io/sneaky-birds", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/sneaky-birds" },
     ],
   },
   {
@@ -130,7 +129,6 @@ const PROJECTS = [
     video: { src: "images/DizzyBlocks3.mp4", poster: "images/DizzyBlocks2.webp" },
     links: [
       { label: "Download from Itch.io", href: "https://ohabibo.itch.io/dizzyblocks", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/dizzyblocks" },
     ],
   },
   {
@@ -148,7 +146,6 @@ const PROJECTS = [
     ],
     links: [
       { label: "Download from Itch.io", href: "https://ohabibo.itch.io/project-blastphemy", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/blastphemy" },
     ],
   },
   {
@@ -165,7 +162,6 @@ const PROJECTS = [
     ],
     links: [
       { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/QOvd0qUWR", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/project-firestrike" },
     ],
   },
   {
@@ -178,7 +174,6 @@ const PROJECTS = [
     images: [{ src: "images/AlienAbductorsPreview.webp", alt: "Alien Abductors" }],
     links: [
       { label: "Play Demo", href: "https://editor.p5js.org/omar.habib/sketches/IQ9rI6Rwy", primary: true },
-      { label: "GitHub", href: "https://github.com/ohabibo/alien-abductors" },
     ],
   },
 ];
