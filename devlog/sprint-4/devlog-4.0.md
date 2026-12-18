@@ -77,7 +77,7 @@ Eerst het begin van mijn opname, en dan de testzin van meneer Bakker op vier man
 
 ## Praten zonder Arduino
 
-Zonder de Arduino kon je in de controller niet praten. Nu staat er dan rechtsonder in het scherm van de muur een knop: houd hem ingedrukt, of houd de spatiebalk in, en praat. Zodra de Arduino verbonden is, verdwijnt de knop.
+Zonder de Arduino kon je in de controller niet praten. Nu staat er dan rechtsonder in het scherm van de muur een knop: houd hem ingedrukt, of houd de spatiebalk in, en praat. Zodra de Arduino verbonden is, verdwijnt de knop. Dat werkt in beide schermen van de controller: dat van het Immersive Lab en het brede scherm voor de FLOOR-expo.
 
 Op mijn pc kwam die knop eerst niet. De controller nam de eerste COM-poort als Arduino, en mijn pc heeft een ingebouwde COM1 zonder Arduino. Nu kijkt de controller alleen naar USB-poorten.
 
@@ -87,7 +87,7 @@ Zeg je alleen "supahotfire", dan houden Nova en meneer Bakker een rap battle op 
 
 <a href="Videos/Rap%20battle%20supahotfire.mp4"><img src="Images/Stills/Rap%20battle%20supahotfire.jpg" width="70%" alt="De rap battle op de voorste muur: meneer Bakker met kroon en zonnebril rapt tegen de speler"></a>
 
-*De hele battle op de voorste muur, met geluid. Nova praat met een ingebouwde stem van XTTS, meneer Bakker met mijn opname. Na vier coupletten wint meneer Bakker, en dan volgen twee rondes van de speler tegen hem. De bars van de speler zijn voor deze opname getypt in plaats van ingesproken, dus die hoor je niet. Je ziet wel de beat zachter gaan, net als wanneer je de knop indrukt.*
+*De hele battle op de voorste muur, met geluid. Nova praat met een ingebouwde stem van XTTS, meneer Bakker met mijn opname. In de controller zelf praat Nova met de opname van Doortje, maar voor deze video gebruikte ik alleen mijn eigen opname. Na vier coupletten wint meneer Bakker, en dan volgen twee rondes van de speler tegen hem. De bars van de speler zijn voor deze opname getypt in plaats van ingesproken, dus die hoor je niet. Je ziet wel de beat zachter gaan, net als wanneer je de knop indrukt.*
 
 <p>
   <img src="Images/Rap%20battle%20illuminati.png" width="48%" alt="Nova rapt, met een groene illuminati-driehoek en ILLUMINATI CONFIRMED over de muur">
@@ -100,9 +100,19 @@ In de opname zie je ook wat het taalmodel nog niet goed doet. De coupletten rijm
 
 ## De hartslag aan je vinger
 
-In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik ga het proberen met een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de PulseSensor Wearable Stabilizer Ring van YuryFromPulseSensor op Thingiverse (CC BY).
+In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik ga het proberen met een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de [PulseSensor Wearable Stabilizer Ring](https://www.thingiverse.com/thing:5649384) van YuryFromPulseSensor op Thingiverse (CC BY). Die is gemaakt voor de officiële PulseSensor. Voor onze Iduino SE050 heb ik hem vergroot naar 120%.
+
+<img src="Images/Ringhouders%20in%20FreeCAD.png" width="70%" alt="Twee 3D-modellen van de ringhouder met pulsesensor.com erop: een kleine rode en een grotere groene">
+
+*De twee ringhouders in FreeCAD. De rode is het origineel, voor de officiële PulseSensor. De groene is vergroot naar 120%, voor onze Iduino SE050.*
 
 Bij de test zelf moet de laptop op de accu, of komt er een USB-isolator tussen de laptop en de Arduino. De datasheet raadt af om de sensor te dragen terwijl de laptop aan de lader zit.
+
+## Samenvoegen met het team
+
+Mijn werk stond de hele sprint op mijn eigen branch. Het team werkte ondertussen door: in vijf dagen kwamen er 20 commits bij op de gezamenlijke branch van Pascal. Daarin zaten een breed scherm voor de FLOOR-expo, de glitches van Doortje, de 3D-Nova van Enes en een hartslag die stijgt in de laatste twee gesprekken. Op 18-12 zette ik mijn branch daar bovenop, met een rebase. Zo geeft mijn merge request straks geen conflicten.
+
+In zes bestanden hadden het team en ik iets toegevoegd op dezelfde plek. Daar bleef van allebei alles staan. Lastiger waren de dingen die niet als conflict verschenen. Het scherm van de muur heette ineens `ir-viewer.html` in plaats van `viewer.html`, en het nieuwe FLOOR-scherm kende mijn praatknop en de rap battle nog niet. Die heb ik er ook in gezet. En Pascal had in het verhaal effecten toegevoegd die geen tekst hebben. Daardoor sloeg Preloaden een hele scène over. Nu leest het alleen de zinnen. Daarna heb ik de app getest: alle 41 zinnen, beide schermen, de praatknop en de battle, zonder fouten.
 
 ## Problemen en hoe ik ze oploste
 
@@ -111,15 +121,17 @@ Bij de test zelf moet de laptop op de accu, of komt er een USB-isolator tussen d
 - De praatknop verscheen niet, omdat de controller COM1 voor de Arduino aanzag. Nu telt alleen een USB-poort.
 - Op 4 GB videogeheugen past XTTS niet. Pocket TTS draait op de processor.
 - Pocket TTS sloeg geïmporteerde opnames over en maakte zachte stemmen. Nu leest het elke WAV en zet het het volume gelijk.
+- Na de nieuwe code van Pascal sloeg Preloaden een scène over, door effecten zonder tekst. Nu leest Preloaden alleen de zinnen.
 
 ## Wat nog niet goed gaat
 
 - In de gesprekken van de controller zit nog geen noodstop op crisiswoorden. In de mockup zat die wel, en in de rap battle ook. Dit moet als eerste af voor de expo.
 - In de rap battle staat de 113-tekst meteen op de muur, maar Nova zegt hem pas na ongeveer 11 seconden. XTTS maakt die zinnen pas op dat moment.
-- De nephartslag gaat in de controller niet meer omhoog. In de mockup ging hij mee als Nova ontspoorde, maar in de controller ontspoort Nova niet uit zichzelf. Hij moet meegaan met de moeilijkheid.
+- In de controller ontspoort Nova niet meer uit zichzelf, terwijl dat juist uit de feedback van de usertests kwam. Ze verandert alleen op vaste momenten in het verhaal, voor elke tester hetzelfde. Ik heb uitgezocht dat het terug kan: de regisseur uit de mockup draait nog mee, en de glitches en het gezicht van Nova kunnen zijn niveau al tonen. Dat moet ik eerst met het team afspreken.
+- De nephartslag stijgt nu op twee vaste momenten (dat bouwde Pascal), maar hij volgt Nova niet meer, zoals in de mockup. En hij begint niet opnieuw bij een nieuwe tester.
 - Op een laptop met 4 GB zijn het taalmodel en Whisper samen nog steeds 4,2 GB. Whisper moet daar op de processor, en dat heb ik nog niet getest.
 - Uit de field test: het lampje bij de knop laat nog niet zien wanneer je aan de beurt bent.
-- Mijn code van deze sprint staat nog op mijn eigen branch. Hij is nog niet samengevoegd met die van het team.
+- Mijn code staat nu bovenop die van het team, maar zit nog niet in de gezamenlijke branch.
 
 ## Wat ik heb geleerd
 
@@ -129,8 +141,8 @@ Bij de test zelf moet de laptop op de accu, of komt er een USB-isolator tussen d
 
 ## Wat ik volgende keer anders doe
 
-- Ik heb mijn werk deze sprint lang op mijn eigen computer laten staan. In een volgend project commit en push ik in kleinere stappen, zodat het team het eerder kan gebruiken.
+- Ik heb mijn werk deze sprint lang op mijn eigen computer laten staan. Toen ik het op 18-12 op de gezamenlijke branch zette, was het team al 20 commits verder. In een volgend project commit en push ik in kleinere stappen, zodat het team het eerder kan gebruiken en we minder hoeven samen te voegen.
 
 ## Wat nog moet voor de expo
 
-Er komt geen sprint meer, maar voor de FLOOR-expo moeten nog een paar dingen af. Eerst de noodstop in de gesprekken van de controller, want dat is een Must have. Dan de nephartslag die meegaat met de moeilijkheid, en de vingerband in een hele run. En mijn branch moet samen met die van het team, zodat alles op de expo-laptop draait.
+Er komt geen sprint meer, maar voor de FLOOR-expo moeten nog een paar dingen af. Eerst de noodstop in de gesprekken van de controller, want dat is een Must have. Daarna kan Nova weer zelf ontsporen, als het team dat wil, met de hartslag die meegaat met haar niveau. Dan de vingerband in een hele run, en een hartslag die bij elke tester opnieuw begint. En mijn branch moet in die van het team, zodat alles op de expo-laptop draait.
