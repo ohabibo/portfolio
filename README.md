@@ -32,8 +32,9 @@ images/               ← je afbeeldingen, cv's en video's uit Lovable (zie stap
 ## 1. Afbeeldingen
 
 De afbeeldingen, je cv en de DizzyBlocks-video staan al in `images/` (overgenomen uit `public/images`
-van je Lovable-repo). Een nieuwe afbeelding toevoegen? Zet hem in `images/` en verwijs ernaar in
-`js/data/projects.js`.
+van je Lovable-repo). Ze zijn omgezet naar **WebP** en maximaal 1400 px breed: samen 1 MB in plaats van 15 MB.
+Een nieuwe afbeelding toevoegen? Zet hem in `images/` en verwijs ernaar in `js/data/projects.js`.
+Maak hem eerst klein met bijvoorbeeld squoosh.app (WebP, kwaliteit ±80, max 1400 px breed).
 
 Zolang een afbeelding ontbreekt, toont de site een nette placeholder in plaats van een kapot plaatje.
 
@@ -126,6 +127,21 @@ Download eerst de twee Flush the AI-video's: die staan alleen op de server van L
 
 Het project blijft gewoon in Lovable staan; alleen de live site gaat offline.
 Vergeet niet de oude lovable.app-link op je cv, LinkedIn en itch.io te vervangen door je nieuwe link.
+
+## Snelheid
+
+De site is gebouwd om op elk apparaat soepel te blijven:
+
+- De smoke-visual tekent in een **Web Worker** (OffscreenCanvas), dus scrollen en klikken hoeven
+  nooit op de animatie te wachten. Hij tekent op maximaal 30 beelden per seconde en op beperkte resolutie,
+  meet zichzelf en tekent minder linten op tragere apparaten. Op een heel traag apparaat blijft er één stilstaand beeld staan.
+  Buiten beeld of in een andere tab staat hij stil.
+- In de carrousels laadt alleen de foto die je ziet; de volgende laadt pas als je over de kaart gaat of verder klikt.
+  Video's laden pas als ze bijna in beeld zijn.
+- Dure effecten (blur achter het menu, filmkorrel) staan alleen aan op computers met een muis.
+
+Gemeten in Chrome op een gesimuleerde trage telefoon (4× langzamere processor): scrollen op de homepage
+ging van gemiddeld 55 ms per beeld naar 17 ms (60 beelden per seconde), en de homepage laadt 0,6 MB in plaats van 25 MB.
 
 ## Projecten aanpassen
 

@@ -69,7 +69,7 @@
     if (style) extra += ` style="${style}"`;
 
     if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(path)) {
-      return `<video class="md-media" src="${src}" controls preload="metadata" playsinline aria-label="${escapeHtml(alt)}" data-alt="${escapeHtml(alt)}"${extra}></video>`;
+      return `<video class="md-media" src="${src}" controls preload="none" playsinline aria-label="${escapeHtml(alt)}" data-alt="${escapeHtml(alt)}"${extra}></video>`;
     }
     if (/\.(mp3|wav|m4a|oga)$/i.test(path)) {
       return `<audio src="${src}" controls preload="none" aria-label="${escapeHtml(alt)}"></audio>`;
@@ -191,6 +191,22 @@
       if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) swap();
       else img.addEventListener("error", swap, { once: true });
     });
+    // Videos fetch nothing until they come near the screen; then they load their first frame
+    const nearby =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                if (!entry.target.poster) entry.target.preload = "metadata";
+                observer.unobserve(entry.target);
+              });
+            },
+            { rootMargin: "400px 0px" }
+          )
+        : null;
+    root.querySelectorAll("video").forEach((video) => nearby?.observe(video));
+
     root.querySelectorAll("video").forEach((video) => {
       video.addEventListener("error", () => video.replaceWith(missingBox(video, video.dataset.alt || "Video")), { once: true });
     });

@@ -172,7 +172,7 @@
     ]);
 
     if (window.SmokeRibbons) {
-      window.SmokeRibbons.mount(ribbons, { ribbons: 120, center: 0.5, amplitude: 0.75, speed: 0.8 });
+      window.SmokeRibbons.mount(ribbons, { ribbons: 70, center: 0.5, amplitude: 0.75, speed: 0.8, fps: 24 });
     }
 
     if (image) {
@@ -191,11 +191,22 @@
     (root || document).querySelectorAll(".glow-hover:not([data-glow])").forEach((node) => {
       node.dataset.glow = "";
       node.append(el("span", { class: "glow-layer", "aria-hidden": "true" }));
-      node.addEventListener("pointermove", (e) => {
-        const r = node.getBoundingClientRect();
-        node.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        node.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
+      let pending = null;
+      node.addEventListener(
+        "pointermove",
+        (e) => {
+          const first = pending === null;
+          pending = e;
+          if (!first) return;
+          requestAnimationFrame(() => {
+            const r = node.getBoundingClientRect();
+            node.style.setProperty("--mx", `${pending.clientX - r.left}px`);
+            node.style.setProperty("--my", `${pending.clientY - r.top}px`);
+            pending = null;
+          });
+        },
+        { passive: true }
+      );
     });
   }
 

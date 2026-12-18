@@ -124,13 +124,23 @@
 
     const media = el("div", { class: "card-media" });
 
+    // Only the visible slide is loaded; the others load when you go to them (or hover the card).
+    const loadSlide = (i) => {
+      const node = slideNodes[i];
+      if (!node || node.dataset.loaded) return;
+      node.dataset.loaded = "true";
+      const img = node.querySelector("img[data-src]");
+      if (img) img.src = img.dataset.src;
+      if (node.classList.contains("is-video") && !node.querySelector("video")) node.append(videoElement(slides[i]));
+    };
+
     const slideNodes = slides.map((slide, i) => {
       const wrap = el("div", {
         class: "card-slide" + (i === 0 ? " is-active" : ""),
         "aria-hidden": i === 0 ? "false" : "true",
       });
       if (slide.type === "image") {
-        const img = el("img", { src: slide.src, alt: slide.alt, loading: "lazy", decoding: "async" });
+        const img = el("img", { "data-src": slide.src, alt: slide.alt, loading: "lazy", decoding: "async" });
         const zoom = el(
           "button",
           { type: "button", class: "slide-zoom", "aria-label": `Open image: ${slide.alt}`, tabindex: i === 0 ? null : "-1" },
@@ -138,20 +148,18 @@
         );
         zoom.addEventListener("click", () => {
           if (wrap.classList.contains("img-missing")) return;
-          lightbox.open(slides, i, (n) => go(n));
+          lightbox.open(slides, current, (n) => go(n));
         });
         wrap.append(zoom);
         // Missing image (e.g. not copied yet): show a styled placeholder with the project title
         wrap.setAttribute("data-placeholder", project.title);
-        const markMissing = () => wrap.classList.add("img-missing");
-        if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) markMissing();
-        else img.addEventListener("error", markMissing, { once: true });
+        img.addEventListener("error", () => wrap.classList.add("img-missing"), { once: true });
       } else {
-        wrap.classList.add("is-video");
-        wrap.append(videoElement(slide));
+        wrap.classList.add("is-video"); // the <video> itself is only made when this slide is shown
       }
       return wrap;
     });
+    loadSlide(0);
 
     if (total === 0) {
       media.append(el("div", { class: "card-slide is-active" }, [titleCard({ word: project.title })]));
@@ -210,6 +218,8 @@
         leaving.setAttribute("aria-hidden", "true");
         leaving.querySelector("video")?.pause();
         current = target;
+        loadSlide(current);
+        loadSlide((current + 1) % total);
         slideNodes[current].classList.add("is-active");
         slideNodes[current].setAttribute("aria-hidden", "false");
         update();
@@ -217,6 +227,11 @@
 
       media.append(counter, prev, next, el("div", { class: "card-dots" }, dots));
       update();
+
+      // Get the next image ready as soon as someone shows interest in the card
+      const warmUp = () => loadSlide(1);
+      media.addEventListener("pointerenter", warmUp, { once: true });
+      media.addEventListener("focusin", warmUp, { once: true });
 
       // Swipe on touch screens (not when starting on video controls)
       let startX = null;
