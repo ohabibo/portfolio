@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omar Habib · Game Developer</title>
+  <meta name="description" content="Portfolio of Omar Habib, a game development student at HvA in Amsterdam. Games in Unity, MonoGame and p5.js, and AI and hardware for ANIMA.">
+  <meta name="author" content="Omar Habib">
+  <meta property="og:title" content="Omar Habib · Game Developer">
+  <meta property="og:description" content="Games in Unity, MonoGame and p5.js, and AI and hardware for ANIMA.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/Omar3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Space+Grotesk:wght@300..700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data/projects.js" defer></script>
+  <script src="js/data/anima.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/project-card.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="bg-grid" aria-hidden="true"></div>
+
+      <!-- Smoke wave: horizontal band of cyan / blue / amber / red haze -->
+      <div class="smoke" aria-hidden="true">
+        <span class="smoke-streak smoke-a" style="--x:-10%; --y:30%; --w:55%; --h:55%; --c:oklch(0.80 0.18 220 / 95%);"></span>
+        <span class="smoke-streak smoke-b" style="--x:18%; --y:20%; --w:45%; --h:70%; --c:oklch(0.45 0.22 255 / 90%); animation-delay:-3s;"></span>
+        <span class="smoke-streak smoke-a" style="--x:38%; --y:35%; --w:40%; --h:50%; --c:oklch(0.78 0.20 75 / 85%); animation-delay:-6s;"></span>
+        <span class="smoke-streak smoke-c" style="--x:55%; --y:25%; --w:45%; --h:60%; --c:oklch(0.58 0.24 25 / 90%); animation-delay:-9s;"></span>
+        <span class="smoke-streak smoke-b" style="--x:70%; --y:40%; --w:40%; --h:45%; --c:oklch(0.55 0.22 350 / 80%); animation-delay:-12s;"></span>
+        <span class="smoke-streak smoke-a" style="--x:82%; --y:30%; --w:35%; --h:55%; --c:oklch(0.78 0.16 215 / 80%); animation-delay:-15s;"></span>
+      </div>
+      <div class="hero-rim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status-pill enter"><span class="status-dot" aria-hidden="true"></span>AVAILABLE FOR INTERNSHIPS · AMSTERDAM</p>
+
+          <h1 class="hero-title enter" style="--d:50ms">Hi, I'm Omar.<br>I'm a <span class="text-gradient">programmer.</span></h1>
+
+          <p class="hero-lead enter" style="--d:150ms">
+            I study Game Development at HvA in Amsterdam. I make games in Unity, MonoGame and p5.js,
+            and I build websites with HTML, CSS and JavaScript.
+          </p>
+
+          <div class="hero-actions enter" style="--d:250ms">
+            <a class="btn btn-primary" href="projects.html">See my work <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="contact.html">Contact me</a>
+            <a class="btn btn-ghost" href="images/Omar-CV-2025.pdf" target="_blank" rel="noreferrer">↓ Download CV</a>
+          </div>
+
+          <div class="hero-social enter-fade" style="--d:500ms">
+            <a href="https://github.com/ohabibo" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://linkedin.com/in/omar-habib-a0abbb194" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://ohabibo.itch.io/" target="_blank" rel="noreferrer">Itch.io ↗</a>
+          </div>
+        </div>
+
+        <figure class="portrait hud enter-scale" style="--d:200ms">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="images/Omar3.jpg" alt="Omar at work" data-fallback="OH">
+            <div class="portrait-veil" aria-hidden="true"></div>
+            <figcaption class="portrait-meta"><span>· P1 · OMAR</span><span>HVA / YEAR 3</span></figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SKILLS TICKER -->
+    <section class="skills-strip" aria-label="Skills">
+      <div class="ticker">
+        <div class="ticker-track">
+          <ul class="skills-list">
+            <li>Unity</li><li>C#</li><li>Arduino</li><li>MonoGame</li><li>p5.js</li><li>JavaScript</li>
+            <li>Local LLMs</li><li>MySQL</li><li>Git</li><li>Game Design</li><li>Scrum / Agile</li>
+          </ul>
+          <ul class="skills-list" aria-hidden="true">
+            <li>Unity</li><li>C#</li><li>Arduino</li><li>MonoGame</li><li>p5.js</li><li>JavaScript</li>
+            <li>Local LLMs</li><li>MySQL</li><li>Git</li><li>Game Design</li><li>Scrum / Agile</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 NOW: ANIMA -->
+    <section class="container section" aria-labelledby="anima-heading">
+      <article class="spotlight hud glow-hover reveal">
+        <a class="spotlight-art" id="anima-art" href="anima.html" aria-label="Open the ANIMA devlog"></a>
+        <div class="spotlight-copy">
+          <p class="eyebrow"><span class="label-index">01 /</span> Now working on</p>
+          <h2 class="section-title" id="anima-heading">ANIMA</h2>
+          <p class="spotlight-text" id="anima-summary">
+            A practice room for young people with social anxiety. You talk out loud with Nova, an AI mentor,
+            to practice a tough conversation. I work on the AI and the hardware.
+          </p>
+          <ol class="sprint-track" id="sprint-track" aria-label="Sprint progress"></ol>
+          <div class="spotlight-actions">
+            <a class="btn btn-primary" href="anima.html">Read the devlog <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" id="latest-devlog" href="anima.html">Latest devlog</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 ACHIEVEMENTS -->
+    <section class="container section" style="padding-top:0" aria-labelledby="achievements-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="label-index">02 /</span> Achievements</p>
+          <h2 class="section-title" id="achievements-heading">Unlocked so far.</h2>
+        </div>
+      </div>
+      <ul class="achievements">
+        <li class="achievement glow-hover reveal">
+          <span class="achievement-icon" aria-hidden="true">★</span>
+          <div>
+            <p class="achievement-kicker">ANIMA · Nov 2026</p>
+            <p class="achievement-title">Field test in the Immersive Lab</p>
+            <p class="achievement-sub">Tested with our PO and psychology students.</p>
+          </div>
+        </li>
+        <li class="achievement glow-hover reveal" style="--d:60ms">
+          <span class="achievement-icon" aria-hidden="true">◆</span>
+          <div>
+            <p class="achievement-kicker">ANIMA · Nov 2026</p>
+            <p class="achievement-title">Shown at Society 5.0</p>
+            <p class="achievement-sub">Four guerrilla tests with real visitors.</p>
+          </div>
+        </li>
+        <li class="achievement glow-hover reveal" style="--d:120ms">
+          <span class="achievement-icon" aria-hidden="true">▲</span>
+          <div>
+            <p class="achievement-kicker">Flush the AI · 2026</p>
+            <p class="achievement-title">Prototype at the Kennisparade</p>
+            <p class="achievement-sub">Our first cardboard prototype.</p>
+          </div>
+        </li>
+        <li class="achievement glow-hover reveal" style="--d:180ms">
+          <span class="achievement-icon" aria-hidden="true">●</span>
+          <div>
+            <p class="achievement-kicker">itch.io</p>
+            <p class="achievement-title">3 games released</p>
+            <p class="achievement-sub">Blastphemy, DizzyBlocks and Sneaky Birds.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 PROJECTS -->
+    <section class="container section" style="padding-top:0" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="label-index">03 /</span> Projects · <span id="project-count">8</span></p>
+          <h2 class="section-title" id="projects-heading">Games and other things I made.</h2>
+        </div>
+        <a class="section-link" href="projects.html">All projects →</a>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <!-- 04 ABOUT (bento) -->
+    <section class="about" aria-labelledby="about-heading">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="label-index">04 /</span> About</p>
+            <h2 class="section-title" id="about-heading">A bit about me.</h2>
+          </div>
+        </div>
+
+        <div class="bento">
+          <div class="tile tile-about glow-hover reveal">
+            <p class="tile-label">Player profile</p>
+            <h3>Omar Habib</h3>
+            <p>
+              I'm a third-year Game Development student at HvA in Amsterdam. I like games with tense,
+              simple systems, like horror, bullet hell and puzzle games. This semester I work on ANIMA,
+              where I build the AI and the hardware.
+            </p>
+            <div class="about-actions">
+              <a class="btn btn-outline btn-md" href="cv.html">Read my CV</a>
+              <a class="btn btn-primary btn-md" href="contact.html">Contact me <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <a class="tile tile-now glow-hover reveal" style="--d:60ms" href="anima.html">
+            <div>
+              <p class="tile-label">Current quest</p>
+              <p class="tile-title text-gradient">ANIMA</p>
+            </div>
+            <p>AI mentor, Arduino button and a heart rate that can lie. Read the devlog →</p>
+          </a>
+
+          <div class="tile tile-loadout glow-hover reveal" style="--d:120ms">
+            <p class="tile-label">Loadout</p>
+            <h3>Tools I use</h3>
+            <div class="tags">
+              <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">MonoGame</span>
+              <span class="tag">p5.js</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span>
+              <span class="tag">Arduino</span><span class="tag">Ollama</span><span class="tag">MySQL</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+
+          <div class="tile tile-place glow-hover reveal" style="--d:180ms">
+            <p class="tile-label">Base</p>
+            <p class="tile-title">Amsterdam, NL</p>
+            <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>LOOKING FOR AN INTERNSHIP</p>
+          </div>
+
+          <div class="tile tile-links-box glow-hover reveal" style="--d:240ms">
+            <p class="tile-label">Links</p>
+            <div class="tile-links">
+              <a href="https://github.com/ohabibo" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://linkedin.com/in/omar-habib-a0abbb194" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="https://ohabibo.itch.io/" target="_blank" rel="noreferrer">Itch.io <span aria-hidden="true">↗</span></a>
+              <a href="images/Omar-CV-2025.pdf" target="_blank" rel="noreferrer">CV (PDF) <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

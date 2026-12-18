@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANIMA · Devlog · Omar Habib</title>
+  <meta name="description" content="ANIMA: a practice room for young people with social anxiety, with an AI mentor you talk to out loud. Dark Tech studio project at HvA. Devlog by Omar Habib.">
+  <meta name="author" content="Omar Habib">
+  <meta property="og:title" content="ANIMA · Devlog · Omar Habib">
+  <meta property="og:description" content="A practice room for young people with social anxiety. Devlog per sprint.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Space+Grotesk:wght@300..700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/marked.umd.js" defer></script>
+  <script src="js/data/anima.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/pages/anima.js" defer></script>
+</head>
+<body data-page="anima">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- PROJECT HERO -->
+    <section class="anima-hero">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="smoke" aria-hidden="true">
+        <span class="smoke-streak smoke-a" style="--x:-10%; --y:20%; --w:50%; --h:55%; --c:oklch(0.80 0.18 220 / 60%);"></span>
+        <span class="smoke-streak smoke-c" style="--x:60%; --y:10%; --w:45%; --h:60%; --c:oklch(0.58 0.24 25 / 50%); animation-delay:-9s;"></span>
+      </div>
+      <div class="hero-rim" aria-hidden="true"></div>
+
+      <div class="container anima-hero-inner">
+        <div>
+          <a class="back-link enter" href="projects.html">← All projects</a>
+          <p class="eyebrow enter" style="--d:50ms">◆ Current project · <span id="anima-studio">Dark Tech studio · HvA</span></p>
+          <h1 class="anima-title enter" style="--d:100ms"><span class="text-gradient">ANIMA</span></h1>
+          <p class="anima-tagline enter" id="anima-tagline" style="--d:130ms">A practice room for young people with social anxiety.</p>
+          <p class="anima-summary enter" id="anima-summary" style="--d:160ms">
+            You talk out loud with Nova, an AI mentor, to practice a tough conversation.
+            It's a Dark Tech project, so Nova can also go off the rails on purpose.
+            I work on the AI and the hardware.
+          </p>
+          <dl class="facts enter" id="anima-facts" style="--d:200ms"></dl>
+          <div class="hero-actions enter" style="--d:250ms">
+            <a class="btn btn-primary" href="#devlog">Read the devlog <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" id="anima-gitlab" href="https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2026-2027-semester-1/dt-project-2-anima" target="_blank" rel="noreferrer">GitLab (HvA) ↗</a>
+          </div>
+        </div>
+
+        <div class="anima-cover enter-scale" id="anima-cover" style="--d:150ms"></div>
+      </div>
+    </section>
+
+    <!-- DEVLOG -->
+    <section class="devlog" id="devlog" aria-labelledby="devlog-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">◆ Devlog · <span id="sprint-count">4</span> sprints</p>
+            <h2 class="section-title" id="devlog-heading">What I did each sprint.</h2>
+            <p class="devlog-note">The devlog is in Dutch, because I wrote it for school.</p>
+          </div>
+        </div>
+
+        <div class="devlog-layout">
+          <nav class="devlog-nav" aria-label="Sprints">
+            <ol id="devlog-nav-list"></ol>
+          </nav>
+          <article class="devlog-entry" id="devlog-entry" aria-live="polite">
+            <p class="muted">Loading devlog…</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
