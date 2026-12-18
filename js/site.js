@@ -8,10 +8,12 @@
   const NAV_LINKS = [
     { page: "home", href: "index.html", label: "Home" },
     { page: "projects", href: "projects.html", label: "Projects" },
-    { page: "anima", href: "anima.html", label: "Devlog" },
     { page: "cv", href: "cv.html", label: "CV" },
     { page: "contact", href: "contact.html", label: "Contact" },
   ];
+
+  // Pages without their own menu item light up their parent (ANIMA is a project)
+  const NAV_PARENT = { anima: "projects" };
 
   const SOCIAL_LINKS = [
     { label: "GitHub", href: "https://github.com/ohabibo" },
@@ -57,7 +59,8 @@
   function renderHeader() {
     const mount = document.getElementById("site-header");
     if (!mount) return;
-    const current = document.body.dataset.page;
+    const page = document.body.dataset.page;
+    const current = NAV_PARENT[page] || page;
 
     const links = NAV_LINKS.map((link) =>
       el(
@@ -65,7 +68,7 @@
         {
           href: link.href,
           class: "nav-link" + (link.page === current ? " is-active" : ""),
-          "aria-current": link.page === current ? "page" : null,
+          "aria-current": link.page === page ? "page" : null,
         },
         [el("span", { text: link.label })]
       )
