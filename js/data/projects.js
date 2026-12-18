@@ -33,27 +33,22 @@ const PROJECTS = [
     description:
       "A practice room for young people with social anxiety. You talk out loud with Nova, an AI mentor. I made the AI and hardware side: a push-to-talk button on an Arduino, a local language model with speech in and out, and a heart-rate screen that can show fake numbers on purpose.",
     tags: ["Team Project", "AI", "Arduino", "Dark Tech", "In Development"],
-    // Deze foto's komen uit de GitLab-wiki (map devlog/uploads, zie README).
+    // Screenshots uit Devlog 4.0. Staan de foto's van devlog 1.0 – 3.0 in
+    // devlog/uploads (zie README), dan kan bijvoorbeeld
+    // devlog/uploads/5433666b26de32f860e206e070ce9d54/Field_test_Immersive_Lab.jpg
+    // hier als eerste foto.
     images: [
       {
-        src: "devlog/uploads/5433666b26de32f860e206e070ce9d54/Field_test_Immersive_Lab.jpg",
-        alt: "ANIMA: field test in the Immersive Lab",
+        src: "images/anima-rap-battle.webp",
+        alt: "ANIMA: the rap battle easter egg on the front wall of the Immersive Lab",
       },
       {
-        src: "devlog/uploads/d94ebb9a43f53b3c9b516b817c72cc5b/Grote_knop.webp",
-        alt: "ANIMA: the big push-to-talk button",
+        src: "images/anima-voices-tab.webp",
+        alt: "ANIMA: recording a character's voice in the Voices tab",
       },
       {
-        src: "devlog/uploads/29a752b073cf5ca8d04dcc94753d8584/LCD_hartslag_70_bpm.jpg",
-        alt: "ANIMA: heart rate on the LCD screen",
-      },
-      {
-        src: "devlog/uploads/abcd80f53762442487da30844e731841/Mockup_met_testleiderpaneel_pc.jpg",
-        alt: "ANIMA: the mockup with the test leader panel",
-      },
-      {
-        src: "devlog/uploads/a954afbd6a84e18f383077668a31829f/Arduino_R3_PTT_Setup_1_met_namen.jpg",
-        alt: "ANIMA: the Arduino push-to-talk setup",
+        src: "images/anima-voice-per-computer.webp",
+        alt: "ANIMA: choosing which offline voice each computer uses",
       },
     ],
     links: [
