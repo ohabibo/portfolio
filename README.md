@@ -75,36 +75,48 @@ dus bekijk de site via een lokale server:
 
 ## 4. Online zetten met GitHub Pages
 
-**Via de website (zonder terminal)**
+De site staat in de repo `ohabibo/portfolio`, op de branch **main**.
+De oude Lovable-code staat nog op de branch `deploy`.
 
-1. Ga naar github.com en maak een nieuwe repository (**Public**). Kies de naam:
-   - `ohabibo.github.io` → je site komt op `https://ohabibo.github.io`
-   - of bijvoorbeeld `portfolio` → je site komt op `https://ohabibo.github.io/portfolio/`
+1. Ga naar github.com/ohabibo/portfolio → **Settings → Pages**.
+2. Kies bij *Source* **Deploy from a branch**, branch **main** en map **/ (root)**. Klik op **Save**.
+3. Na ongeveer een minuut staat je site op **https://ohabibo.github.io/portfolio/**.
 
-   Heb je al een repo van je vorige portfolio? Gebruik die dan en vervang de oude bestanden.
-2. Klik op **uploading an existing file** en sleep de **inhoud** van deze map erin (alle bestanden en mappen,
-   niet de map zelf). Klik op **Commit changes**.
-   Let op: via de website kun je per bestand maximaal 25 MB uploaden. Is een video groter,
-   gebruik dan GitHub Desktop of git.
-3. Ga naar **Settings → Pages**. Kies bij *Source* **Deploy from a branch**, branch **main** en map **/ (root)**. Klik op **Save**.
-4. Na ongeveer een minuut staat je site online. De link staat bovenaan *Settings → Pages*.
+De repo is privé. GitHub Pages werkt bij een privé-repo alleen met GitHub Pro
+(gratis via het GitHub Student Developer Pack). Zegt de Pages-pagina dat je moet upgraden,
+maak de repo dan openbaar via *Settings → General → Danger Zone → Change visibility*.
 
-**Met git**
+Tip: zet **main** als standaardbranch (*Settings → General → Default branch*).
+Dan zie je op GitHub meteen de nieuwe code.
+
+**Later iets aanpassen**
 
 ```bash
-git init
+git clone https://github.com/ohabibo/portfolio.git
+cd portfolio
+git checkout main
+# ... bestanden aanpassen ...
 git add .
-git commit -m "Portfolio in HTML, CSS en JavaScript"
-git branch -M main
-git remote add origin https://github.com/ohabibo/<naam-van-je-repo>.git
-git push -u origin main
+git commit -m "Wat je hebt aangepast"
+git push
 ```
 
-Doe daarna stap 3 hierboven.
+Na elke push werkt GitHub Pages de site vanzelf bij.
+
+**De devlog-bijlagen toevoegen** (zie stap 2), in Windows PowerShell vanuit de map `portfolio`:
+
+```powershell
+git clone https://gitlab.fdmci.hva.nl/studio/dark-tech/projects/2026-2027-semester-1/dt-project-2-anima.wiki.git ..\anima-wiki
+Copy-Item -Recurse ..\anima-wiki\uploads devlog\uploads
+git add devlog/uploads
+git commit -m "Devlog-bijlagen uit de wiki"
+git push
+```
 
 ## 5. Lovable-site offline halen
 
 Doe dit pas als je GitHub Pages-site online staat, dan zit er geen gat tussen.
+Download eerst de twee Flush the AI-video's: die staan alleen op de server van Lovable.
 
 1. Open je project **Your Polished Portfolio** in Lovable.
 2. Klik op **Publish**, open het **⋮**-menu rechtsboven in dat venster en kies **Unpublish**.
@@ -120,8 +132,11 @@ Kopieer een blok, pas het aan en zet het op de plek waar het op de site moet kom
 
 ## Wat er is veranderd ten opzichte van Lovable
 
-- Zelfde ontwerp (kleuren, rookgolf, glazen menu, kaarten met carrousel), nu zonder React, Tailwind en Supabase.
+- Zelfde kleuren en rookgolf, nu zonder React, Tailwind en Supabase.
+- Nieuwe game-UI-details, geïnspireerd op sterke game-dev-portfolio's: HUD-hoekjes, een skills-ticker,
+  achievements, een bento-blok "About", cursor-glow, een lightbox voor foto's en per project je rol.
 - Nieuw: ANIMA-pagina met devlog 1.0 t/m 4.0, een "Now working on"-blok op Home en een ANIMA-projectkaart.
+- Projecten staan nu op volgorde van nieuw naar oud, zoals in je laatste Lovable-versie.
 - Simpelere teksten op alle pagina's.
 - De foto met de bucket hat (`Omar1.jpg`) is weg. De foto van onderaan (`Omar3.jpg`) staat nu bovenaan.
 - "Second-year" is "Third-year" geworden (About en CV). Arduino staat erbij bij je skills.
