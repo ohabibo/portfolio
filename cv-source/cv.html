@@ -56,7 +56,7 @@ h1 { margin: 0; font-weight: 900; font-size: 27pt; letter-spacing: .04em; line-h
 
 /* Body */
 main { padding: 7mm 16mm 8mm; flex: 1; }
-section + section { margin-top: 5.8mm; }
+section + section { margin-top: 6.6mm; }
 h2 {
   margin: 0 0 3mm;
   font-weight: 700;
@@ -74,6 +74,8 @@ h2::after { content: ""; position: absolute; left: 0; bottom: -.3mm; width: 14mm
 
 .row { display: grid; grid-template-columns: 34mm 1fr; column-gap: 6mm; }
 .row + .row { margin-top: 3.3mm; }
+.label { font-weight: 700; color: var(--navy); }
+section .row:has(> .label) + .row { margin-top: 1.6mm; }
 .when { color: var(--muted); font-size: 9pt; padding-top: .3mm; }
 .what { font-weight: 700; }
 .what .at { font-weight: 400; color: var(--muted); }
@@ -115,7 +117,7 @@ ul.points li::before { content: ""; position: absolute; left: .4mm; top: 1.95mm;
   <main>
     <section>
       <h2>Profile</h2>
-      <p class="profile">Software engineer and creative technologist in the third year of HBO-ICT (Game Development) at the Hogeschool van Amsterdam, with a propaedeutic diploma cum laude. Hands-on experience with C#, Unity, MonoGame, JavaScript and p5.js, and with Arduino hardware and local AI models. Comfortable with MySQL databases and Git-based teamwork in Scrum. Brings reliability, customer focus and teamwork from several years of retail and freelance shift work.</p>
+      <p class="profile">Software engineer and creative technologist in the third year of HBO-ICT at the Hogeschool van Amsterdam, with a propaedeutic diploma cum laude. Works freelance as a full-stack developer in a Scrum team (ASP.NET Core, React + TypeScript, SQL Server, Docker), and builds games and interactive prototypes with Unity, MonoGame, p5.js, Arduino and local AI models. Reliable team player with a strong customer focus.</p>
     </section>
 
     <section>
@@ -123,11 +125,13 @@ ul.points li::before { content: ""; position: absolute; left: .4mm; top: 1.95mm;
       <div class="row">
         <p class="when">2022 – Present</p>
         <div>
-          <p class="what">Freelance Retail Worker <span class="at">· Qualify Staffing</span></p>
+          <p class="what">Freelance Software Engineer <span class="at">· Quality Staffing</span></p>
           <ul class="points">
-            <li>Around 24 hours of retail shifts per week across multiple stores</li>
-            <li>Adapts quickly to new teams, store systems and procedures with minimal onboarding</li>
-            <li>Reliable and punctual; consistently meets shift and client expectations</li>
+            <li>Works in a multidisciplinary Scrum team on a SaaS application for the financial sector</li>
+            <li>Builds features full-stack: ASP.NET Core on the backend, React + TypeScript on the frontend</li>
+            <li>Writes and optimises queries and data models in SQL Server with Entity Framework Core</li>
+            <li>Containerised services with Docker and helped move the team to automated deployments</li>
+            <li>Handles security and privacy requirements for sensitive financial data</li>
           </ul>
         </div>
       </div>
@@ -149,7 +153,7 @@ ul.points li::before { content: ""; position: absolute; left: .4mm; top: 1.95mm;
       <div class="row">
         <p class="when">Sep 2024 – Present</p>
         <div>
-          <p class="what">Bachelor HBO-ICT, Game Development <span class="at">· Hogeschool van Amsterdam</span></p>
+          <p class="what">Bachelor HBO-ICT <span class="at">· Hogeschool van Amsterdam</span></p>
         </div>
       </div>
       <div class="row">
@@ -170,30 +174,18 @@ ul.points li::before { content: ""; position: absolute; left: .4mm; top: 1.95mm;
 
     <section>
       <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill-group"><h3>Programming</h3><p>C# · JavaScript · HTML &amp; CSS · C++ (Arduino) · Python (basic)</p></div>
-        <div class="skill-group"><h3>Engines &amp; frameworks</h3><p>Unity · MonoGame · p5.js · game design &amp; mechanics</p></div>
-        <div class="skill-group"><h3>AI &amp; hardware</h3><p>AI tools and local language models · Arduino and electronics</p></div>
-        <div class="skill-group"><h3>Data &amp; tools</h3><p>MySQL · Git, GitHub and GitLab · Tinkercad</p></div>
-        <div class="skill-group"><h3>Way of working</h3><p>Scrum / Agile · teamwork · problem solving</p></div>
-        <div class="skill-group"><h3>Personal</h3><p>Customer service · time management · reliability</p></div>
-      </div>
+      <div class="row"><p class="label">Programming</p><p>C# · TypeScript · JavaScript · HTML &amp; CSS · SQL · C++ (Arduino) · Python (basic)</p></div>
+      <div class="row"><p class="label">Web &amp; backend</p><p>ASP.NET Core · React · Entity Framework Core</p></div>
+      <div class="row"><p class="label">Data &amp; DevOps</p><p>SQL Server · MySQL · Docker · automated deployments · Git, GitHub and GitLab</p></div>
+      <div class="row"><p class="label">Creative tech</p><p>Unity · MonoGame · p5.js · game design · Arduino and electronics · local AI models</p></div>
+      <div class="row"><p class="label">Way of working</p><p>Scrum / Agile · teamwork · problem solving · customer service</p></div>
     </section>
 
-    <div class="two">
-      <section>
-        <h2>Languages</h2>
-        <ul class="langs">
-          <li><span>Dutch</span><span class="lvl">Native</span></li>
-          <li><span>English</span><span class="lvl">Advanced</span></li>
-          <li><span>Arabic</span><span class="lvl">Basic</span></li>
-        </ul>
-      </section>
-      <section>
-        <h2>Hobbies</h2>
-        <p>Cooking, travelling and reading</p>
-      </section>
-    </div>
+    <section>
+      <h2>Languages &amp; interests</h2>
+      <div class="row"><p class="label">Languages</p><p>Dutch (native) · English (advanced) · Arabic (basic)</p></div>
+      <div class="row"><p class="label">Hobbies</p><p>Cooking, travelling and reading</p></div>
+    </section>
   </main>
 </div>
 </body>
