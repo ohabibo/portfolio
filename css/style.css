@@ -222,7 +222,7 @@ p { text-wrap: pretty; }
 .site-header-inner { transition: transform .4s var(--ease); }
 .site-header.is-scrolled .site-header-inner { transform: translateY(-0.5rem); }
 /* Static fade behind the header once the page scrolls, so text never runs
-   under the brand. No blur: a plain gradient costs nothing to composite. */
+   under the menu. No blur: a plain gradient costs nothing to composite. */
 .site-header::before {
   content: "";
   position: absolute;
@@ -1025,37 +1025,6 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    Game-UI layer: grain, HUD brackets, ticker, bento, achievements, glow
    ========================================================================== */
-
-/* Brand in the header */
-.site-header-inner { justify-content: space-between; align-items: center; }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  transition: color .2s;
-}
-.brand:hover { color: var(--foreground); }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.6rem;
-  background: var(--gradient-ember);
-  color: var(--primary-foreground);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  box-shadow: var(--shadow-glow);
-}
-.brand-name { display: none; }
-@media (min-width: 900px) { .brand-name { display: inline; } }
 
 /* HUD corner brackets: add class "hud" to any positioned box */
 .hud { position: relative; }

@@ -76,10 +76,6 @@
 
     const header = el("header", { class: "site-header" }, [
       el("div", { class: "container site-header-inner" }, [
-        el("a", { href: "index.html", class: "brand", "aria-label": "Omar Habib, home" }, [
-          el("span", { class: "brand-mark", "aria-hidden": "true", text: "OH" }),
-          el("span", { class: "brand-name", text: "Omar Habib" }),
-        ]),
         el("nav", { class: "nav glass", "aria-label": "Main" }, links),
       ]),
     ]);
