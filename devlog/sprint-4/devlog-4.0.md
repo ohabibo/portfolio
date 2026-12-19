@@ -10,7 +10,7 @@
 
 In sprint 3 werkten de knop, de hartslag en het taalmodel in onze eigen mockup. Dit is de laatste sprint, en daarin moest alles samenkomen in de controller van Pascal. Dat is een app die de verhaallijn, de muren van het Immersive Lab en de video's aanstuurt. Mijn deel was zorgen dat het taalmodel, de stemmen en de knop daarin goed werken. Mijn rol is nog steeds AI en hardware.
 
-Veel hiervan komt uit de vorige sprint. Daar schreef ik dat meneer Bakker Belgisch klinkt, en dat ik een stem wilde opnemen van een Nederlander die dat goed vindt. Dat kan nu. En Barbara vroeg of de hartslag ook te meten is zonder dat je je vingertop stil moet houden. Daarvoor komt er een vingerband, maar het klittenband en de geprinte ringhouder heb ik nog niet. Dat deel vul ik later aan.
+Veel hiervan komt uit de vorige sprint. Daar schreef ik dat meneer Bakker Belgisch klinkt, en dat ik een stem wilde opnemen van een Nederlander die dat goed vindt. Dat kan nu. En Barbara vroeg of de hartslag ook te meten is zonder dat je je vingertop stil moet houden. Daarvoor maakte ik een vingerband: een geprinte ringhouder met klittenband.
 
 ## De stem in de controller
 
@@ -100,11 +100,24 @@ In de opname zie je ook wat het taalmodel nog niet goed doet. De coupletten rijm
 
 ## De hartslag aan je vinger
 
-In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik ga het proberen met een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de [PulseSensor Wearable Stabilizer Ring](https://www.thingiverse.com/thing:5649384) van YuryFromPulseSensor op Thingiverse (CC BY). Die is gemaakt voor de officiële PulseSensor. Voor het 3D-printen van de ringhouders gebruikte ik FreeCAD. Daarin heb ik de ring voor onze Iduino SE050 vergroot naar 120%.
+In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik koos voor een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de [PulseSensor Wearable Stabilizer Ring](https://www.thingiverse.com/thing:5649384) van YuryFromPulseSensor op Thingiverse (CC BY). Die is gemaakt voor de officiële PulseSensor. Voor het 3D-printen van de ringhouders gebruikte ik FreeCAD. Daarin heb ik de ring voor onze Iduino SE050 vergroot naar 120%.
 
 <img src="Images/Ringhouders%20in%20FreeCAD.png" width="70%" alt="Twee 3D-modellen van de ringhouder met pulsesensor.com erop: een kleine rode en een grotere groene">
 
 *De twee ringhouders in FreeCAD. De rode is het origineel, voor de officiële PulseSensor. De groene is vergroot naar 120%, voor onze Iduino SE050.*
+
+Dat ging met vallen en opstaan. Op 100% is de ring 1,96 × 2,76 × 2,5 cm. Daarin past de officiële PulseSensor wel, maar onze SE050 niet. Eerst probeerde ik het gat van de rode ring groter te vijlen. Dat kostte veel tijd, en halverwege dacht ik: laten we hem gewoon groter maken. Op 120% is de ring 2,36 × 3,31 × 3 cm, en daarin past de SE050 wel. Dat is de groene.
+
+<p>
+  <img src="Images/Ringhouders%20geprint%20met%20de%20SE050.jpg" width="48%" alt="De Iduino SE050 boven de twee geprinte ringhouders: een groene en een rode met een gevijld gat">
+  <img src="Images/Vingerband%20met%20hartslag%20op%20het%20scherm.jpg" width="48%" alt="De SE050 in de groene ringhouder met zwart klittenband om een vinger, met op de achtergrond het scherm met 63 bpm">
+</p>
+
+*Links de twee geprinte ringhouders, met de SE050 erboven. Bij de rode zie je nog waar ik heb gevijld. Rechts zit de SE050 in de groene ring, met het klittenband om mijn vinger. Het scherm toont 63 bpm.*
+
+<img src="Images/Opstelling%20met%20vingerband%20en%20knop.jpg" width="70%" alt="De hele opstelling op het bureau: de vingerband, de Arduino, het breadboard met de LED, het scherm en de grote rode knop">
+
+*De hele opstelling: links de vingerband, dan de Arduino, het breadboard met de LED, het scherm en rechts de rode knop. Het scherm wacht op een vinger: "Meet je hartslag / Vinger op sensor".*
 
 Bij de test zelf moet de laptop op de accu, of komt er een USB-isolator tussen de laptop en de Arduino. De datasheet raadt af om de sensor te dragen terwijl de laptop aan de lader zit.
 
@@ -123,6 +136,7 @@ In zes bestanden hadden het team en ik iets toegevoegd op dezelfde plek. Daar bl
 - Pocket TTS sloeg geïmporteerde opnames over en maakte zachte stemmen. Nu leest het elke WAV en zet het het volume gelijk.
 - Na de nieuwe code van Pascal sloeg Preloaden een scène over, door effecten zonder tekst. Nu leest Preloaden alleen de zinnen.
 - Ik moest een manier vinden om de hartslag de hele tijd te meten, zonder dat je je vingertop stil moet houden. Barbara stelde de pols of de borst voor. Op de borst plakken is niet handig door je kleding, en de pols is ook niet de beste plek. Daarom koos ik voor een band om je vinger, want dat is makkelijker.
+- Op 100% paste de SE050 niet in de geprinte ring. Vijlen kostte te veel tijd, dus vergrootte ik de ring in FreeCAD naar 120%.
 
 ## Wat nog niet goed gaat
 
