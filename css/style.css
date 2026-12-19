@@ -1023,7 +1023,7 @@ p { text-wrap: pretty; }
 }
 
 /* ==========================================================================
-   Game-UI layer: grain, HUD brackets, ticker, bento, achievements, glow
+   Game-UI layer: grain, HUD brackets, ticker, bento, glow
    ========================================================================== */
 
 /* HUD corner brackets: add class "hud" to any positioned box */
@@ -1085,34 +1085,6 @@ p { text-wrap: pretty; }
 .project-card.hud { overflow: visible; }
 .project-card .card-media { border-radius: 1rem 1rem 0 0; }
 
-/* Achievements */
-.achievements { display: grid; gap: 1rem; }
-.achievement {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  border-radius: 1rem;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-60);
-  padding: 1rem 1.25rem;
-}
-.achievement-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--gradient-ember);
-  color: var(--primary-foreground);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.achievement-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); }
-.achievement-title { margin-top: 0.15rem; font-family: var(--font-display); font-weight: 600; line-height: 1.3; }
-.achievement-sub { margin-top: 0.15rem; font-size: 0.8rem; color: var(--muted-foreground); }
-@media (min-width: 640px) { .achievements { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .achievements { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Bento grid (About) */
 .bento { display: grid; gap: 1rem; }
