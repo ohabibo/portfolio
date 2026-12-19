@@ -100,7 +100,7 @@ In de opname zie je ook wat het taalmodel nog niet goed doet. De coupletten rijm
 
 ## De hartslag aan je vinger
 
-In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik ga het proberen met een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de [PulseSensor Wearable Stabilizer Ring](https://www.thingiverse.com/thing:5649384) van YuryFromPulseSensor op Thingiverse (CC BY). Die is gemaakt voor de officiële PulseSensor. Voor onze Iduino SE050 heb ik hem vergroot naar 120%.
+In sprint 3 moest je je vingertop stil op de sensor houden, en dat lukte niet altijd. Barbara vroeg of de hartslag ook aan je pols of borst te meten is. Ik ga het proberen met een band om je vinger: een geprinte ringhouder voor de sensor, met klittenband. De ring is de [PulseSensor Wearable Stabilizer Ring](https://www.thingiverse.com/thing:5649384) van YuryFromPulseSensor op Thingiverse (CC BY). Die is gemaakt voor de officiële PulseSensor. Voor het 3D-printen van de ringhouders gebruikte ik FreeCAD. Daarin heb ik de ring voor onze Iduino SE050 vergroot naar 120%.
 
 <img src="Images/Ringhouders%20in%20FreeCAD.png" width="70%" alt="Twee 3D-modellen van de ringhouder met pulsesensor.com erop: een kleine rode en een grotere groene">
 
@@ -122,6 +122,7 @@ In zes bestanden hadden het team en ik iets toegevoegd op dezelfde plek. Daar bl
 - Op 4 GB videogeheugen past XTTS niet. Pocket TTS draait op de processor.
 - Pocket TTS sloeg geïmporteerde opnames over en maakte zachte stemmen. Nu leest het elke WAV en zet het het volume gelijk.
 - Na de nieuwe code van Pascal sloeg Preloaden een scène over, door effecten zonder tekst. Nu leest Preloaden alleen de zinnen.
+- Ik moest een manier vinden om de hartslag de hele tijd te meten, zonder dat je je vingertop stil moet houden. Barbara stelde de pols of de borst voor. Op de borst plakken is niet handig door je kleding, en de pols is ook niet de beste plek. Daarom koos ik voor een band om je vinger, want dat is makkelijker.
 
 ## Wat nog niet goed gaat
 
